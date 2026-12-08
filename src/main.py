@@ -1852,6 +1852,7 @@ def cmd_deploy() -> None:
 *   **UA** — Ukrainian
 *   **ZHCN** — Chinese (Simplified)
 *   **ZHTW** — Chinese (Traditional)
+*   **TH** — Thai
 *   **TR** — Turkish"""
 
     release_body = f"""### 🌍 DBI Multilingual Localization (v{patcher_ver})
@@ -1863,6 +1864,7 @@ This release provides translations for **DBI version {dbi_ver}**.
 > Use the `DBI.nro` and the `translation_XX.bin` files **from this release together**. The translation tables now carry a lookup index that older patched `DBI.nro` builds do not read.
 
 ### 🩹 What is new in this update
+- **Thai (TH)** translation added (thanks to @supakiat2018, issue #38). Known limit: DBI draws Thai vowel and tone marks in their own cell, not over the consonant.
 - **Arabic (AR)** translation added (thanks to @isloome, PR #37).
 - **Hungarian (HU)** translation added (thanks to @oldman63, PR #36).
 - **Activity log:** a translated column header wider than its column (for example the Hungarian `Munkamenetek`) no longer fails with `basic_string::_M_create`. The header keeps all its letters and is centred over its column (issue #35).
@@ -1912,6 +1914,7 @@ This community translation set is still evolving. Some strings may remain untran
 ### 🙏 Credits
 - [Bohdan Buinich](https://github.com/BohdanBuinich) — creator of the earlier `dbi-i18n` runtime-translation approach, compatible table format, and Cyrillic font-glyph repair approach.
 - [0xroast](https://github.com/0xroast) — author of `dbi-translate`, the runtime patcher this project now includes and extends.
+- [supakiat2018](https://github.com/supakiat2018) — Thai translation ([#38](https://github.com/rashevskyv/DBIPatcher/issues/38)).
 - [isloome](https://github.com/isloome) — Arabic translation ([#37](https://github.com/rashevskyv/DBIPatcher/pull/37)).
 - [oldman63](https://github.com/oldman63) — Hungarian translation ([#36](https://github.com/rashevskyv/DBIPatcher/pull/36)) and the activity log report ([#35](https://github.com/rashevskyv/DBIPatcher/issues/35)).
 - [aldokeita](https://github.com/aldokeita) — Indonesian translation ([#24](https://github.com/rashevskyv/DBIPatcher/pull/24)), missing DBI 905 source strings ([#26](https://github.com/rashevskyv/DBIPatcher/pull/26)), and colored status lines / gate research ([#25](https://github.com/rashevskyv/DBIPatcher/issues/25)).
