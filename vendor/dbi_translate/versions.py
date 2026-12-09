@@ -80,6 +80,14 @@ class Version:
     # translated header one character wider than its cell keeps its last letter (issue #35).
     pad_fn: int = 0
     pad_fits: tuple[int, ...] = ()
+    # Glyph overlay. DBI decompresses its 2 MiB bitmap font (65536 glyphs x 32 bytes) at start-up
+    # and memcpy's it into the static buffer font_buf. A translation.bin with a glyph section
+    # (header +0x1C) is copied over that buffer, so a language can bring its own glyphs. The BL to
+    # font_memcpy at font_init_call is redirected so the overlay is applied after every font
+    # init; the loader applies it too, when the table arrives later.
+    font_buf: int = 0
+    font_init_call: int = 0
+    font_memcpy: int = 0
 
 
 V905 = Version(
@@ -203,6 +211,9 @@ V921 = Version(
         0x3E2BD4,   # ... after "Сессии": pad to 32 (an 11-char cell; 12 chars lost the last one)
         0x3E2E28,   # ... after "Время":  pad to 42
     ),
+    font_buf=0xFD63A0,          # static 2 MiB glyph buffer (bss), also stored at this+0x178
+    font_init_call=0x1B018C,    # BL memcpy(font_buf, decompressed font, 0x200000) in the font init
+    font_memcpy=0xBB19C0,
 )
 
 VERSIONS = {v.name: v for v in (V905, V912, V920, V921)}

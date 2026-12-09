@@ -15,6 +15,7 @@ import zstandard
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from src.core.thai import BASE, CLUSTERS, cluster_glyphs, compose_thai
 from scripts.patch_dbi import (
     COPIED_GLYPHS,
     DOUBLE_ACUTE_GLYPHS,
@@ -141,6 +142,8 @@ class PatchDbiWrapperTests(unittest.TestCase):
         sites.update(v.pad_clamps)
         sites.update(v.pad_shifts)
         sites.update(v.pad_fits)
+        if v.font_init_call:
+            sites.add(v.font_init_call)
         cave = range(*v.cave)
         changed = [i for i in range(len(data)) if data[i] != patched[i]]
         self.assertTrue(all(i in cave or i in font_slot or any(s <= i < s + 4 for s in sites)
@@ -223,6 +226,24 @@ class PatchDbiWrapperTests(unittest.TestCase):
         verified = find_embedded_font(patched_nro)
         self.assertEqual(verified.raw, patched_font)
         self.assertTrue(verified.has_checksum)
+
+    def test_thai_clusters_take_one_cell_and_keep_columns(self) -> None:
+        ko_ki_tone = "กิ่"  # consonant + vowel + tone
+        code = chr(BASE + CLUSTERS.index(ko_ki_tone))
+        # The two freed cells go to the padding, so the colon stays in its column.
+        self.assertEqual(compose_thai(ko_ki_tone + "   : {}\nx"), code + "     : {}\nx")
+        self.assertEqual(compose_thai(ko_ki_tone + " ok"), code + " ok")
+
+        # Sara am: ring (under the tone) on the consonant, then sara aa in its own cell.
+        nam = chr(BASE + CLUSTERS.index("นํ้")) + "า"
+        self.assertEqual(compose_thai("น้ำ  :"), nam + "   :")
+
+        font = bytearray(GLYPH_COUNT * GLYPH_SIZE)
+        for row, char in enumerate(ko_ki_tone):
+            font[ord(char) * GLYPH_SIZE + row * 2] = 1
+        glyph = cluster_glyphs(font)[ord(code)]
+        self.assertEqual(glyph[:6], bytes([1, 0, 1, 0, 1, 0]))
+        self.assertEqual(len(cluster_glyphs(font)), len(CLUSTERS))
 
     def test_find_embedded_font_errors(self) -> None:
         """Verify discovery raises ValueError for missing or ambiguous font frames."""

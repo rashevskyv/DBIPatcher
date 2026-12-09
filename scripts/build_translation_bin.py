@@ -8,7 +8,8 @@
     [+0x10]  u32  entry_size
     [+0x14]  u32  ru_data_off (= 4)
     [+0x18]  u32  tr_data_off
-    [+0x1C]  u32  reserved    (= 0)
+    [+0x1C]  u32  glyph_off   (0 = none; else the 8-aligned offset of the glyph section, which
+                              follows the hash index; patched DBI builds with a glyph overlay)
 
   Entry (entry_size bytes, repeated entry_count times):
     [+0x00]          u16   ru_len
@@ -23,6 +24,11 @@
   Open addressing with linear probing; the first entry wins for a duplicate key or value,
   as with a linear scan. The patched DBI runtime looks strings up in O(1) instead of
   scanning every entry, which keeps menus from lagging.
+
+  Glyph section (optional): u32 runs, u32 0, then per run u32 first codepoint, u32 count and
+  count*32 glyph bytes (16 rows of little-endian u16, bit 15 = leftmost pixel). The patched DBI
+  copies them over its built-in font, so a language can bring its own glyphs. A language gets
+  its Private Use clusters (see src/core/thai.py) this way.
 """
 
 from __future__ import annotations
@@ -33,6 +39,10 @@ import re
 import struct
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from src.core.thai import compose_thai  # noqa: E402
 
 
 TABLE_MAGIC = b"DBITRNS\x00"
@@ -74,7 +84,7 @@ def load_pairs_csv(csv_path: Path) -> list[tuple[bytes, bytes]]:
 
         for row in reader:
             ru_text = _unescape(row.get("original", "") or "")
-            tr_text = _unescape(row.get("translation", "") or "")
+            tr_text = compose_thai(_unescape(row.get("translation", "") or ""))
             if not ru_text or not tr_text:
                 skipped_empty += 1
                 continue
@@ -123,8 +133,38 @@ def build_index(pairs: list[tuple[bytes, bytes]]) -> bytes:
     return struct.pack(f"<I{n}I{n}I", n, *key_buckets, *val_buckets)
 
 
-def build_table(pairs: list[tuple[bytes, bytes]], version: int = TABLE_VERSION) -> tuple[bytes, int, int]:
-    """Pack (ru, tr) pairs into translation.bin bytes.
+def build_glyph_section(glyphs: dict[int, bytes]) -> bytes:
+    """Pack {codepoint: 32-byte glyph} into runs of consecutive codepoints."""
+    runs, body = 0, bytearray()
+    cps = sorted(glyphs)
+    i = 0
+    while i < len(cps):
+        j = i
+        while j + 1 < len(cps) and cps[j + 1] == cps[j] + 1:
+            j += 1
+        if cps[j] > 0xFFFF or any(len(glyphs[c]) != 32 for c in cps[i:j + 1]):
+            raise SystemExit(f"bad glyph near U+{cps[i]:04X}")
+        body += struct.pack("<II", cps[i], j - i + 1) + b"".join(glyphs[c] for c in cps[i:j + 1])
+        runs += 1
+        i = j + 1
+    return struct.pack("<II", runs, 0) + bytes(body)
+
+
+def read_bdf(path: Path) -> dict[int, bytes]:
+    """Read a 16x16 BDF font into {codepoint: 32-byte glyph}. Rows are 16 bits, MSB leftmost."""
+    text = path.read_text(encoding="utf-8")
+    glyphs = {}
+    for m in re.finditer(r"ENCODING (\d+)\n.*?BITMAP\n((?:[0-9A-Fa-f]{4}\n){16})ENDCHAR", text, re.S):
+        rows = [int(x, 16) for x in m.group(2).split()]
+        glyphs[int(m.group(1))] = b"".join(r.to_bytes(2, "little") for r in rows)
+    if not glyphs:
+        raise SystemExit(f"{path}: no 16x16 glyphs found")
+    return glyphs
+
+
+def build_table(pairs: list[tuple[bytes, bytes]], version: int = TABLE_VERSION,
+                glyphs: dict[int, bytes] | None = None) -> tuple[bytes, int, int]:
+    """Pack (ru, tr) pairs into translation.bin bytes, with an optional glyph section.
 
     Returns (table_bytes, entry_size, tr_data_off).
     """
@@ -170,6 +210,10 @@ def build_table(pairs: list[tuple[bytes, bytes]], version: int = TABLE_VERSION) 
         buf.extend(entry)
     if version >= 3:
         buf.extend(build_index(pairs))
+    if glyphs:
+        buf.extend(bytes(-len(buf) % 8))
+        struct.pack_into("<I", buf, 0x1C, len(buf))
+        buf.extend(build_glyph_section(glyphs))
 
     return bytes(buf), entry_size, tr_data_off
 
@@ -187,6 +231,12 @@ def main() -> int:
         "--format", type=int, choices=(2, 3), default=TABLE_VERSION,
         help="Table version: 3 adds the hash index (default); 2 for NROs patched before it existed",
     )
+    glyph_source = parser.add_mutually_exclusive_group()
+    glyph_source.add_argument("--glyphs", type=Path, help="16x16 BDF font whose glyphs go into the table")
+    glyph_source.add_argument(
+        "--font-nro", type=Path,
+        help="DBI NRO whose font supplies the Thai cluster glyphs (consonant + marks stacked)",
+    )
     args = parser.parse_args()
 
     if not args.csv.exists():
@@ -195,8 +245,17 @@ def main() -> int:
 
     print(f"Source CSV : {args.csv}")
     pairs = load_pairs_csv(args.csv)
+    glyphs = None
+    if args.glyphs:
+        glyphs = read_bdf(args.glyphs)
+    elif args.font_nro:
+        from patch_dbi import find_embedded_font
+        from src.core.thai import cluster_glyphs
+        glyphs = cluster_glyphs(find_embedded_font(args.font_nro.read_bytes()).raw)
+    if glyphs:
+        print(f"Glyphs     : {len(glyphs)}")
 
-    table_bytes, entry_size, tr_data_off = build_table(pairs, args.format)
+    table_bytes, entry_size, tr_data_off = build_table(pairs, args.format, glyphs)
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_bytes(table_bytes)

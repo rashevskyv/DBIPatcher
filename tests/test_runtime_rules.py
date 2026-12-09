@@ -18,6 +18,9 @@ sys.path.insert(0, str(ROOT / "tools" / "porting"))
 
 from dbi_translate import VERSIONS, patch_nro  # noqa: E402
 
+sys.path.insert(0, str(ROOT / "scripts"))
+import build_translation_bin as bsb  # noqa: E402
+
 try:
     import emu_runtime  # noqa: E402  (needs unicorn)
 except ImportError:
@@ -68,6 +71,47 @@ class RuntimeRulesTests(unittest.TestCase):
         # a panel line ending in a number: "... ({})" key, the number goes into the translation
         line = "Общее время игры      : - (2)".encode()
         self.assertEqual(emu.ctor(ce, line, len(line)), "Загальний час гри : - (2)".encode())
+
+    def test_921_glyph_overlay(self) -> None:
+        path = NRO["921"]
+        if not (path and Path(path).is_file()):
+            self.skipTest("set DBI_921_NRO to a pristine DBI 921 NRO")
+        v = VERSIONS["921"]
+        nro, report = patch_nro(v, Path(path).read_bytes())
+        bases = dict(re.findall(r"(\w+)=(0x[0-9a-f]+)", report[-1]))
+        glyphs = {0xE100 + i: bytes([i % 251 + 1]) * 32 for i in range(40)}
+        glyphs[0xE200] = b"\x07" * 32                                  # a second run
+        with tempfile.TemporaryDirectory() as td:
+            pairs = [(b"\xd0\x9a", b"x")]
+            table = bsb.build_table(pairs, 3, glyphs)[0]
+            plain = bsb.build_table(pairs, 3)[0]
+        font = bytes(range(256)) * 8192                                # 2 MiB
+        out = emu_runtime.run_font_init(nro, table, v, int(bases["font_init"], 16), font)
+        want = bytearray(font)
+        for cp, g in glyphs.items():
+            want[cp * 32:cp * 32 + 32] = g
+        self.assertEqual(out[:len(font)], bytes(want))
+        self.assertEqual(out[len(font):], b"\xaa" * 64)                # nothing past the font
+        # no glyph section: the font is copied as it is
+        out = emu_runtime.run_font_init(nro, plain, v, int(bases["font_init"], 16), font)
+        self.assertEqual(out[:len(font)], font)
+        # truncated and corrupt sections: font copied, nothing written beyond the table
+        off = int.from_bytes(table[0x1C:0x20], "little")
+        for bad in (table[:off + 20], table[:off + 8 + 8 + 100]):
+            out = emu_runtime.run_font_init(nro, bad, v, int(bases["font_init"], 16), font)
+            self.assertEqual(out[:0xE100 * 32], font[:0xE100 * 32])
+            self.assertEqual(out[0xE100 * 32 + 32 * 5:len(font)], font[0xE100 * 32 + 32 * 5:])
+        # the loader accepts a table with a glyph section and applies it
+        ok, buf = emu_runtime.run_loader(nro, table, v.state, int(bases["loader"], 16), v.reader_fn, v.font_buf)
+        self.assertTrue(ok)
+        self.assertEqual(buf[0xE100 * 32:0xE100 * 32 + 32], glyphs[0xE100])
+        self.assertTrue(emu_runtime.run_loader(nro, plain, v.state, int(bases["loader"], 16), v.reader_fn))
+        # a cut-off glyph section loads, but the cut run is skipped; a cut-off index is refused
+        ok, buf = emu_runtime.run_loader(nro, table[:-4], v.state, int(bases["loader"], 16), v.reader_fn, v.font_buf)
+        self.assertTrue(ok)
+        self.assertEqual(buf[0xE100 * 32:0xE100 * 32 + 32], glyphs[0xE100])
+        self.assertEqual(buf[0xE200 * 32:0xE200 * 32 + 32], bytes(32))
+        self.assertFalse(emu_runtime.run_loader(nro, table[:off - 4], v.state, int(bases["loader"], 16), v.reader_fn))
 
     def test_912(self) -> None:
         self.check("912")

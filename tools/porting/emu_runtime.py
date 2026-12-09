@@ -130,9 +130,35 @@ class Emu:
         return bytes(self.mu.mem_read(p, ln))
 
 
-def run_loader(nro, table, state, loader, reader_fn):
+def run_font_init(nro, table, v, stub, font):
+    """Run the font-init stub (it replaces DBI's BL memcpy(font_buf, font, len(font))) with a
+    published `table`. Returns the font buffer afterwards (len(font) bytes plus `font_buf` words
+    around it are untouched)."""
+    mu = Uc(UC_ARCH_ARM64, UC_MODE_ARM)
+    mu.mem_map(B, 0x1280000)
+    mu.mem_write(B, nro[:0xFDA000])
+    mu.reg_write(UC_ARM64_REG_CPACR_EL1, 0x300000)
+    mu.mem_map(HEAP, 0x400000)
+    buf, src = HEAP + 0x10000, HEAP + 0x200000
+    mu.mem_write(buf, table)
+    mu.mem_write(src, font)
+    mu.mem_write(B + v.state + 0x10, struct.pack("<QQ", MAGIC, buf))
+    mu.mem_write(B + v.persist, struct.pack("<QQ", buf, len(table)))
+    mu.mem_map(STACK, 0x10000)
+    mu.mem_map(STOP, 0x1000)
+    dst = B + v.font_buf
+    mu.mem_write(dst, b"\xaa" * (len(font) + 64))
+    for reg, val in ((UC_ARM64_REG_X0, dst), (UC_ARM64_REG_X1, src), (UC_ARM64_REG_X2, len(font)),
+                     (UC_ARM64_REG_SP, STACK + 0x8000), (UC_ARM64_REG_LR, STOP)):
+        mu.reg_write(reg, val)
+    mu.emu_start(B + stub, STOP, count=5_000_000)
+    return bytes(mu.mem_read(dst, len(font) + 64))
+
+
+def run_loader(nro, table, state, loader, reader_fn, font_buf=0):
     """Run the injected loader with DBI's file reader replaced by a stub that returns `table`.
-    Returns True when the loader published the table (state magic set, tableptr = buffer)."""
+    Returns True when the loader published the table (state magic set, tableptr = buffer).
+    With font_buf, returns (published, the 2 MiB font buffer) instead."""
     mu = Uc(UC_ARCH_ARM64, UC_MODE_ARM)
     mu.mem_map(B, 0x1280000)
     mu.mem_write(B, nro[:0xFDA000])
@@ -153,7 +179,10 @@ def run_loader(nro, table, state, loader, reader_fn):
     mu.reg_write(UC_ARM64_REG_LR, STOP)
     mu.emu_start(B + loader, STOP, count=1_000_000)
     magic, ptr = struct.unpack("<QQ", mu.mem_read(B + state + 0x10, 16))
-    return magic == MAGIC and ptr == buf
+    published = magic == MAGIC and ptr == buf
+    if font_buf:
+        return published, bytes(mu.mem_read(B + font_buf, 0x200000))
+    return published
 
 
 def corpus(K, V, step=7):

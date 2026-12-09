@@ -254,10 +254,64 @@ def _letter_or(reg, target, tag):
     ]
 
 
-def loader(v: Version, path_addr, pool_addr):
+def apply_glyphs(v: Version, pool_addr):
+    """Copy the glyph section of the loaded table into DBI's font buffer. Leaf; clobbers x0-x17.
+    Does nothing when no table is loaded or it has no glyph section. Section layout at the
+    offset in header +0x1C (8-aligned): u32 runs, u32 0, then per run u32 first codepoint,
+    u32 count, count*32 glyph bytes. Everything is bounds-checked against the file length,
+    because the table is a file from the SD card; a bad run stops the copy."""
+    return [
+        ("ADRP", 9, v.state), ("I", f"add x9, x9, #{v.state & 0xFFF:#x}"),
+        ("I", "ldr x10, [x9, #0x10]"), ("LDRLIT", 11, pool_addr),
+        ("I", "cmp x10, x11"), ("I", "b.ne {ag_ret}"),
+        ("I", "ldr x12, [x9, #0x18]"), ("I", "cbz x12, {ag_ret}"),     # table
+        ("I", "ldr w13, [x12, #0x1c]"), ("I", "cbz w13, {ag_ret}"),    # glyph section offset
+        ("ADRP", 9, v.persist), ("I", f"add x9, x9, #{v.persist & 0xFFF:#x}"),
+        ("I", "ldr x14, [x9, #8]"),                                    # file length
+        ("I", "cmp x13, x14"), ("I", "b.hi {ag_ret}"),
+        ("I", "add x16, x12, x14"),                                    # file end
+        ("I", "add x15, x12, x13"),                                    # section
+        ("I", "add x0, x15, #8"), ("I", "cmp x0, x16"), ("I", "b.hi {ag_ret}"),
+        ("I", "ldr w1, [x15]"), ("I", "mov x15, x0"),                  # run count, cursor
+        ("ADRP", 2, v.font_buf), ("I", f"add x2, x2, #{v.font_buf & 0xFFF:#x}"),
+        ("L", "ag_run"),
+        ("I", "cbz w1, {ag_ret}"),
+        ("I", "add x0, x15, #8"), ("I", "cmp x0, x16"), ("I", "b.hi {ag_ret}"),
+        ("I", "ldr w3, [x15]"), ("I", "ldr w4, [x15, #4]"), ("I", "mov x15, x0"),
+        ("I", "add x5, x3, x4"), ("I", "cmp x5, #0x10, lsl #12"), ("I", "b.hi {ag_ret}"),   # <= 65536
+        ("I", "lsl x6, x4, #5"), ("I", "add x7, x15, x6"), ("I", "cmp x7, x16"), ("I", "b.hi {ag_ret}"),
+        ("I", "add x8, x2, x3, lsl #5"),
+        ("L", "ag_copy"),
+        ("I", "cbz x6, {ag_next}"),
+        ("I", "ldp x9, x10, [x15], #16"), ("I", "stp x9, x10, [x8], #16"),
+        ("I", "sub x6, x6, #16"), ("I", "b {ag_copy}"),
+        ("L", "ag_next"),
+        ("I", "sub w1, w1, #1"), ("I", "b {ag_run}"),
+        ("L", "ag_ret"),
+        ("I", "ret"),
+    ]
+
+
+def loader(v: Version, path_addr, pool_addr, apply_addr=0):
     """Load the table once (idempotent; guarded by state.magic/lock/retry): read
     translation.bin into the persistent bss std::string, validate DBITRNS, publish
-    state.tableptr + magic."""
+    state.tableptr + magic. With a glyph overlay (v.font_buf) a table may carry a glyph
+    section after the index (header +0x1C = its 8-aligned offset): the file must then reach
+    at least the section header, and the glyphs are applied once the table is published."""
+    size_check = [("I", "cmp x11, x12"), ("I", "b.ne {ld_fail}")]   # must equal the file length
+    published = [("I", "b {ld_ret}")]
+    if v.font_buf:
+        size_check = [
+            ("I", "ldr w14, [x10, #0x1c]"), ("I", "cbz w14, {ld_exact}"),
+            ("I", "add x12, x12, #7"), ("I", "bic x12, x12, #7"),
+            ("I", "cmp x14, x12"), ("I", "b.ne {ld_fail}"),            # section follows the index
+            ("I", "add x13, x14, #8"), ("I", "cmp x11, x13"), ("I", "b.lo {ld_fail}"),
+            ("I", "b {ld_ok}"),
+            ("L", "ld_exact"),
+            ("I", "cmp x11, x12"), ("I", "b.ne {ld_fail}"),
+            ("L", "ld_ok"),
+        ]
+        published = [("I", f"bl {apply_addr:#x}"), ("I", "b {ld_ret}")]
     return [
         ("I", "stp x29, x30, [sp, #-0x20]!"),
         ("I", "str x19, [sp, #0x10]"),
@@ -304,10 +358,10 @@ def loader(v: Version, path_addr, pool_addr):
         ("I", "sub w14, w13, #1"), ("I", "tst w13, w14"), ("I", "b.ne {ld_fail}"),
         ("I", "add x12, x12, #4"), ("I", "add x12, x12, x13, lsl #3"),
         ("L", "ld_size"),
-        ("I", "cmp x11, x12"), ("I", "b.ne {ld_fail}"),   # must equal the file length
+        *size_check,
         ("I", "str x10, [x19, #0x18]"),  # tableptr = buf
         ("LDRLIT", 9, pool_addr), ("I", "str x9, [x19, #0x10]"),    # magic = SET
-        ("I", "str wzr, [x19]"), ("I", "b {ld_ret}"),                # lock = 0
+        ("I", "str wzr, [x19]"), *published,                         # lock = 0
         ("L", "ld_fail"),
         ("I", "ldr w9, [x19, #4]"), ("I", "add w9, w9, #1"), ("I", "str w9, [x19, #4]"),
         ("I", "str wzr, [x19]"),

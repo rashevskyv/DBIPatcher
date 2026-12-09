@@ -8,10 +8,10 @@ import struct
 from capstone import Cs, CS_ARCH_ARM64, CS_MODE_LITTLE_ENDIAN
 
 from .asm import assemble, enc_b, enc_bl
-from .hooks import (ctor_hook, ctor_stub, glog_hook, reader_hook, sink_hook, string_call_stub,
-                    string_wrap_stub)
-from .runtime import (PATH_STR, STATE_MAGIC, clamp_pad, ctor_exact, fit_pad, shift_pad, loader, make_fmt,
-                      make_pfxsfx, shared_lookup, translate_string, value_lookup)
+from .hooks import (ctor_hook, ctor_stub, font_init_stub, glog_hook, reader_hook, sink_hook,
+                    string_call_stub, string_wrap_stub)
+from .runtime import (PATH_STR, STATE_MAGIC, apply_glyphs, clamp_pad, ctor_exact, fit_pad, shift_pad, loader,
+                      make_fmt, make_pfxsfx, shared_lookup, translate_string, value_lookup)
 from .versions import BASE, CTOR_INSN, PAD_CLAMP_INSN, WRAP_INSN, Site, Version
 
 
@@ -87,6 +87,11 @@ def patch_nro(v: Version, data: bytes):
     fit_site_addrs = [Site(a, enc_bl(a, v.pad_fn), a + 4, "BL") for a in v.pad_fits]
     for site in fit_site_addrs:
         _check_site(data, site, "pad fit")
+    if v.font_buf:
+        if not v.font_init_call or not v.font_memcpy:
+            raise PatchError("a glyph overlay needs the font init call and its memcpy")
+        _check_site(data, Site(v.font_init_call, enc_bl(v.font_init_call, v.font_memcpy), 0, "BL"),
+                    "font init call")
     _check_state_area(v, data)
 
     # cave layout: [path][pool][shared_lookup][loader][fmt][pfxsfx][glog][ctor][sink][reader]
@@ -94,9 +99,12 @@ def patch_nro(v: Version, data: bytes):
     path_addr = cave_start
     pool_addr = (cave_start + len(PATH_STR) + 7) & ~7
     addr = pool_addr + 8
+    ag, ag_base = b"", 0
+    if v.font_buf:
+        ag = assemble(apply_glyphs(v, pool_addr), addr); ag_base = addr; addr += len(ag)
     sl = assemble(shared_lookup(v, pool_addr), addr); sl_base = addr; addr += len(sl)
     vl = assemble(value_lookup(v, pool_addr), addr); vl_base = addr; addr += len(vl)
-    ld = assemble(loader(v, path_addr, pool_addr), addr); ld_base = addr; addr += len(ld)
+    ld = assemble(loader(v, path_addr, pool_addr, ag_base), addr); ld_base = addr; addr += len(ld)
     fmt = assemble(make_fmt(v, sl_base), addr); fmt_base = addr; addr += len(fmt)
     px = assemble(make_pfxsfx(v, sl_base, vl_base), addr); px_base = addr; addr += len(px)
     lg = assemble(glog_hook(v, px_base), addr); lg_base = addr; addr += len(lg)
@@ -112,6 +120,9 @@ def patch_nro(v: Version, data: bytes):
     pf, pf_base = b"", 0
     if fit_site_addrs:
         pf = assemble(fit_pad(v), addr); pf_base = addr; addr += len(pf)
+    fi, fi_base = b"", 0
+    if v.font_buf:
+        fi = assemble(font_init_stub(v.font_memcpy, ag_base), addr); fi_base = addr; addr += len(fi)
     # [ctor_exact][one stub per std::string(const char*, size_t) copy]
     stubs = []
     if ctor_sites:
@@ -162,6 +173,9 @@ def patch_nro(v: Version, data: bytes):
         data[sh_base:sh_base + len(sh)] = sh
     if pf:
         data[pf_base:pf_base + len(pf)] = pf
+    if ag:
+        data[ag_base:ag_base + len(ag)] = ag
+        data[fi_base:fi_base + len(fi)] = fi
     for base, code in stubs:
         data[base:base + len(code)] = code
     for base, code in ui_code:
@@ -181,6 +195,8 @@ def patch_nro(v: Version, data: bytes):
     clamp_stubs = ([(site, cl_base) for site in clamp_site_addrs]
                    + [(site, sh_base) for site in shift_site_addrs]
                    + [(site, pf_base) for site in fit_site_addrs])
+    if v.font_buf:
+        clamp_stubs.append((Site(v.font_init_call, 0, 0, "BL"), fi_base))
     for site, base in clamp_stubs:
         struct.pack_into("<I", data, site.addr, enc_bl(site.addr, base))
     if v.bss_end:
@@ -196,7 +212,8 @@ def patch_nro(v: Version, data: bytes):
         f"cave used {total}/{cave_end - cave_start}  ({len(ctor_sites)} ctor copies hooked)",
         "bases " + " ".join(f"{k}={b:#x}" for k, b in (
             ("loader", ld_base), ("shared_lookup", sl_base), ("value_lookup", vl_base), ("pfxsfx", px_base),
-            ("fmt", fmt_base), ("ctor_exact", stubs[0][0] if stubs else 0))),
+            ("fmt", fmt_base), ("ctor_exact", stubs[0][0] if stubs else 0),
+            ("font_init", fi_base))),
     ]
     return bytes(data), report
 

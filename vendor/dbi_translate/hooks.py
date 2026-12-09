@@ -50,6 +50,19 @@ def string_wrap_stub(site, translator):
     ]
 
 
+def font_init_stub(memcpy_addr, apply_addr):
+    """Replaces the BL memcpy(font_buf, font, 0x200000) of DBI's font init: copy the font, then
+    put the table's glyph overlay over it. apply_glyphs only touches x0-x17, which the init
+    does not use after the call."""
+    return [
+        ("I", "stp x29, x30, [sp, #-0x10]!"),
+        ("I", f"bl {memcpy_addr:#x}"),
+        ("I", f"bl {apply_addr:#x}"),
+        ("I", "ldp x29, x30, [sp], #0x10"),
+        ("I", "ret"),
+    ]
+
+
 def glog_hook(v: Version, pfxsfx_addr):   # x0=glog, x1=len, x2=data, x3=a4
     """Global-log append hook. Own frame; translates (data,len), re-runs the displaced STP,
     and continues the append with the English (or the original on a miss)."""

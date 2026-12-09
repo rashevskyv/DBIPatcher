@@ -268,6 +268,18 @@ def get_patched_nro_path() -> Path | None:
 
     return max(nro_files, key=extract_version)
 
+
+THAI_FONT = ROOT / "data" / "fonts" / "thai-tahoma-mitr-16x16.bdf"
+
+
+def bin_build_cmd(lc: str, csv_path: Path, bin_path: Path) -> list[str]:
+    """Command that builds one translation.bin. Thai also carries its 16x16 font (consonants and
+    stacked vowel/tone clusters), which the patched DBI.nro copies into its own font."""
+    cmd = [sys.executable, str(BUILD_SCRIPT), str(csv_path), "-o", str(bin_path)]
+    if lc == "th":
+        cmd += ["--glyphs", str(THAI_FONT)]
+    return cmd
+
 # ── helpers ──────────────────────────────────────────────────────────
 
 def load_languages() -> dict[str, str]:
@@ -981,8 +993,7 @@ def regenerate_translation_bin(lc: str) -> Path:
     print(f"  [REGEN] Re-exporting CSV and recompiling translation_{lc}.bin...")
     csv_path, count, _ = export_language(lc)
     bin_path = OUTPUT_DIR / f"translation_{lc}.bin"
-    cmd = [sys.executable, str(BUILD_SCRIPT), str(csv_path), "-o", str(bin_path)]
-    result = subprocess.run(cmd, capture_output=True, text=True)
+    result = subprocess.run(bin_build_cmd(lc, csv_path, bin_path), capture_output=True, text=True)
     if result.returncode != 0:
         raise ExportError(f"Failed to build binary for {lc}: {result.stderr}")
     return bin_path
@@ -1188,9 +1199,8 @@ def cmd_build() -> None:
             print(f"  Skip {lc}: no CSV")
             continue
         bin_path = OUTPUT_DIR / f"translation_{lc}.bin"
-        cmd = [sys.executable, str(BUILD_SCRIPT), str(csv_path), "-o", str(bin_path)]
         print(f"  Building {bin_path.name}...")
-        result = subprocess.run(cmd, capture_output=True, text=True)
+        result = subprocess.run(bin_build_cmd(lc, csv_path, bin_path), capture_output=True, text=True)
         if result.returncode != 0:
             print(f"  [!] Error building {lc}: {result.stderr}")
             continue
@@ -1864,7 +1874,7 @@ This release provides translations for **DBI version {dbi_ver}**.
 > Use the `DBI.nro` and the `translation_XX.bin` files **from this release together**. The translation tables now carry a lookup index that older patched `DBI.nro` builds do not read.
 
 ### 🩹 What is new in this update
-- **Thai (TH)** translation added (thanks to @supakiat2018, issue #38). Known limit: DBI draws Thai vowel and tone marks in their own cell, not over the consonant.
+- **Thai (TH)** translation added (thanks to @supakiat2018, issue #38), with a 16x16 Thai font supplied by the same author. `translation_th.bin` carries the font and the patched `DBI.nro` loads it, so vowel and tone marks are drawn over the consonant. Thai works with DBI 921 only.
 - **Arabic (AR)** translation added (thanks to @isloome, PR #37).
 - **Hungarian (HU)** translation added (thanks to @oldman63, PR #36).
 - **Activity log:** a translated column header wider than its column (for example the Hungarian `Munkamenetek`) no longer fails with `basic_string::_M_create`. The header keeps all its letters and is centred over its column (issue #35).
@@ -1914,7 +1924,7 @@ This community translation set is still evolving. Some strings may remain untran
 ### 🙏 Credits
 - [Bohdan Buinich](https://github.com/BohdanBuinich) — creator of the earlier `dbi-i18n` runtime-translation approach, compatible table format, and Cyrillic font-glyph repair approach.
 - [0xroast](https://github.com/0xroast) — author of `dbi-translate`, the runtime patcher this project now includes and extends.
-- [supakiat2018](https://github.com/supakiat2018) — Thai translation ([#38](https://github.com/rashevskyv/DBIPatcher/issues/38)).
+- [supakiat2018](https://github.com/supakiat2018) — Thai translation and 16x16 Thai font ([#38](https://github.com/rashevskyv/DBIPatcher/issues/38)).
 - [isloome](https://github.com/isloome) — Arabic translation ([#37](https://github.com/rashevskyv/DBIPatcher/pull/37)).
 - [oldman63](https://github.com/oldman63) — Hungarian translation ([#36](https://github.com/rashevskyv/DBIPatcher/pull/36)) and the activity log report ([#35](https://github.com/rashevskyv/DBIPatcher/issues/35)).
 - [aldokeita](https://github.com/aldokeita) — Indonesian translation ([#24](https://github.com/rashevskyv/DBIPatcher/pull/24)), missing DBI 905 source strings ([#26](https://github.com/rashevskyv/DBIPatcher/pull/26)), and colored status lines / gate research ([#25](https://github.com/rashevskyv/DBIPatcher/issues/25)).

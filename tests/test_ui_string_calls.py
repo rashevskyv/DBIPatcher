@@ -51,6 +51,7 @@ def synthetic_nro():
     struct.pack_into("<III", data, 0x30, len(data), 0, 0x1274000 - len(data))
     for site in (V.reader, V.fmt, V.glog, V.ctor, V.sink):
         struct.pack_into("<I", data, site.addr, site.insn)
+    struct.pack_into("<I", data, V.font_init_call, enc_bl(V.font_init_call, V.font_memcpy))
     for addr in V.ctors:
         struct.pack_into("<I", data, addr, 0x91004005)
     for call in V.string_calls:
@@ -355,7 +356,7 @@ class UiStringEmulationTests(unittest.TestCase):
     def test_changes_stay_in_cave_and_configured_sites(self):
         allowed = [s.addr for s in (V.reader, V.fmt, V.glog, V.ctor, V.sink)]
         allowed += [*V.ctors, V.bss_end[0], *(c.addr for c in V.string_calls),
-                    *V.string_wraps, *V.pad_clamps, *V.pad_shifts, *V.pad_fits]
+                    *V.string_wraps, *V.pad_clamps, *V.pad_shifts, *V.pad_fits, V.font_init_call]
         for i, (before, after) in enumerate(zip(self.input, self.nro)):
             if before != after:
                 self.assertTrue(V.cave[0] <= i < V.cave[1] or (i & ~3) in allowed)
