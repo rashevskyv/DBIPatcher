@@ -287,6 +287,19 @@ def load_languages() -> dict[str, str]:
         return json.load(f)
 
 
+def build_supported_languages_list() -> str:
+    """Markdown list "**CODE** — Full name" for every language in languages.json.
+
+    The release notes (and Kefir Hub, which reads them) get their language names
+    from here, so a newly registered language never shows as a bare code.
+    """
+    return "\n".join(
+        f"*   **{code.upper()}** — {name}"
+        for code, name in load_languages().items()
+        if code != "ru"
+    )
+
+
 def load_blocks() -> dict[str, list[str]]:
     if not BLOCK_JSON.exists():
         return {}
@@ -1837,33 +1850,7 @@ def cmd_deploy() -> None:
 
     # 4. Prepare release body
     # (template remains same)
-    langs_list = """*   **AR** — Arabic
-*   **BE** — Belarusian
-*   **DE** — German
-*   **EN** — English (US)
-*   **ENGB** — English (UK)
-*   **ES** — Spanish (Spain)
-*   **ES419** — Spanish (Latin America)
-*   **ET** — Estonian
-*   **FR** — French
-*   **FRCA** — French (Canada)
-*   **HU** — Hungarian
-*   **ID** — Indonesian
-*   **IT** — Italian
-*   **JP** — Japanese
-*   **KK** — Kazakh
-*   **KR** — Korean
-*   **LT** — Lithuanian
-*   **LV** — Latvian
-*   **NL** — Dutch
-*   **PL** — Polish
-*   **PT** — Portuguese (Portugal)
-*   **PTBR** — Portuguese (Brazil)
-*   **UA** — Ukrainian
-*   **ZHCN** — Chinese (Simplified)
-*   **ZHTW** — Chinese (Traditional)
-*   **TH** — Thai
-*   **TR** — Turkish"""
+    langs_list = build_supported_languages_list()
 
     release_body = f"""### 🌍 DBI Multilingual Localization (v{patcher_ver})
 ![DBI.nro downloads](https://img.shields.io/github/downloads/rashevskyv/DBIPatcher/{dbi_ver}/DBI.nro)
