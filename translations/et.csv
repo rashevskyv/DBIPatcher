@@ -1465,3 +1465,26 @@ Android extensions: ,Android extensions:
 \x1b[32;1mТайтл установлен\x1b[37;1m,\x1b[32;1mPealkiri paigaldatud\x1b[37;1m
 \x1b[32;1mТайтл установлен,\x1b[32;1mPealkiri paigaldatud
 Патчить версию в meta  : ,Parandage versioon metas    :
+\x1b[31;1mОтсутствуют ES сигпатчи!\x1b[37;1m,\x1b[31;1mES sigpatch'id puuduvad!\x1b[37;1m
+\x1b[31;1mОтсутствуют ES сигпатчи!,\x1b[31;1mES sigpatch'id puuduvad!
+[31;1mОтсутствуют ES сигпатчи!\x1b[37;1m,[31;1mES sigpatch'id puuduvad!\x1b[37;1m
+[31;1mОтсутствуют ES сигпатчи!,[31;1mES sigpatch'id puuduvad!
+\x1b[31;1mВо время установки тикетов были ошибки. Проверьте наличие ES сигпатчей\x1b[37;1m,\x1b[31;1mPiletite paigaldamisel ilmnesid vead. Kontrollige ES sigpatches olemasolu\x1b[37;1m
+\x1b[31;1mВо время установки тикетов были ошибки. Проверьте наличие ES сигпатчей,\x1b[31;1mPiletite paigaldamisel ilmnesid vead. Kontrollige ES sigpatches olemasolu
+[31;1mВо время установки тикетов были ошибки. Проверьте наличие ES сигпатчей\x1b[37;1m,[31;1mPiletite paigaldamisel ilmnesid vead. Kontrollige ES sigpatches olemasolu\x1b[37;1m
+[31;1mВо время установки тикетов были ошибки. Проверьте наличие ES сигпатчей,[31;1mPiletite paigaldamisel ilmnesid vead. Kontrollige ES sigpatches olemasolu
+\x1b[31;1mВО ВРЕМЯ ПЕРЕДАЧИ ФАЙЛА НАЙДЕНЫ ОШИБКИ. УСТАНОВКА ПРЕРВАНА\x1b[37;1m,\x1b[31;1mFAILI ÜLEKANDMISEL LEITI VIGU. INSTALLIMINE KATKESTATUD\x1b[37;1m
+\x1b[31;1mВО ВРЕМЯ ПЕРЕДАЧИ ФАЙЛА НАЙДЕНЫ ОШИБКИ. УСТАНОВКА ПРЕРВАНА,\x1b[31;1mFAILI ÜLEKANDMISEL LEITI VIGU. INSTALLIMINE KATKESTATUD
+[31;1mВО ВРЕМЯ ПЕРЕДАЧИ ФАЙЛА НАЙДЕНЫ ОШИБКИ. УСТАНОВКА ПРЕРВАНА\x1b[37;1m,[31;1mFAILI ÜLEKANDMISEL LEITI VIGU. INSTALLIMINE KATKESTATUD\x1b[37;1m
+[31;1mВО ВРЕМЯ ПЕРЕДАЧИ ФАЙЛА НАЙДЕНЫ ОШИБКИ. УСТАНОВКА ПРЕРВАНА,[31;1mFAILI ÜLEKANDMISEL LEITI VIGU. INSTALLIMINE KATKESTATUD
+\x1b[31;1mУстановка игры завершена\x1b[37;1m,\x1b[31;1mMängu installimine lõpetatud\x1b[37;1m
+\x1b[31;1mУстановка игры завершена,\x1b[31;1mMängu installimine lõpetatud
+[31;1mУстановка игры завершена\x1b[37;1m,[31;1mMängu installimine lõpetatud\x1b[37;1m
+[31;1mУстановка игры завершена,[31;1mMängu installimine lõpetatud
+[31;1m[ОШИБКА]\x1b[37;1m,[31;1m[VIGA]\x1b[37;1m
+[31;1m[ОШИБКА],[31;1m[VIGA]
+\x1b[38;2;255;128;0m[НОВЫЙ КЛЮЧ: МОЖНО ПРОПАТЧИТЬ]\x1b[37;1m,\x1b[38;2;255;128;0m[UUS VÕTI: SAAB PAIGATA]\x1b[37;1m
+\x1b[38;2;255;128;0m[НОВЫЙ КЛЮЧ: МОЖНО ПРОПАТЧИТЬ],\x1b[38;2;255;128;0m[UUS VÕTI: SAAB PAIGATA]
+[38;2;255;128;0m[НОВЫЙ КЛЮЧ: МОЖНО ПРОПАТЧИТЬ]\x1b[37;1m,[38;2;255;128;0m[UUS VÕTI: SAAB PAIGATA]\x1b[37;1m
+[38;2;255;128;0m[НОВЫЙ КЛЮЧ: МОЖНО ПРОПАТЧИТЬ],[38;2;255;128;0m[UUS VÕTI: SAAB PAIGATA]
+(скорость не определена),(kiirus määramata)

@@ -110,7 +110,7 @@ def ctor_hook(v: Version, pfxsfx_addr):   # x0=dest, x1=data, x2=len
     ]
 
 
-def sink_hook(v: Version, pfxsfx_addr):   # x0=console obj, x1=len, x2=data
+def sink_hook(v: Version, pfxsfx_addr, resume=None):   # x0=console obj, x1=len, x2=data
     """Write-line wrapper hook. Own frame; translates (data,len), re-runs the displaced
     MOV X22,X1 (x22=newlen; downstream x23<-x2 carries the data). Idempotent: a line that
     also reaches glog double-translates harmlessly (English is never a key)."""
@@ -121,7 +121,7 @@ def sink_hook(v: Version, pfxsfx_addr):   # x0=console obj, x1=len, x2=data
         ("I", f"bl {pfxsfx_addr:#x}"),                # -> x0=newdata, x1=newlen
         ("I", "mov x2, x0"), ("I", "mov x0, x19"),    # x2=newdata, x0=obj
         ("I", "ldr x19, [sp, #0x10]"), ("I", "ldp x29, x30, [sp], #0x20"),
-        ("I", "mov x22, x1"), ("I", f"b {v.sink.resume:#x}"),   # displaced MOV X22,X1
+        ("I", "mov x22, x1"), ("I", f"b {(resume or v.sink.resume):#x}"),   # displaced MOV X22,X1
     ]
 
 

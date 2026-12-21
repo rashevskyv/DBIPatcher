@@ -66,6 +66,9 @@ class Version:
     # returned std::string (x8, AAPCS64 indirect result) is translated after the helper returns, so the full phrase
     # ("Закрытие игры") matches although no single word does.
     string_wraps: tuple[int, ...] = ()
+    # Sibling write-line wrappers of `sink` (same body, own log object, issue #39): each gets
+    # its own sink_hook copy with its own resume address.
+    extra_sinks: tuple[Site, ...] = ()
     # File offsets of DBI's `SUB X1,X1,X0` activity-log column-padding subtracts (PAD_CLAMP_INSN).
     # Each is redirected to clamp_pad so an over-wide translated header pads by 0 instead of
     # wrapping to a huge count and throwing basic_string::_M_create (issue #35).
@@ -194,6 +197,8 @@ V921 = Version(
         StringCall(0x545C48, 0x513410, 1, 3),
         StringCall(0x546350, 0x513410, 1, 3),
     ),
+    # The MTP responder log ("Создание объекта: <path>") writes through this sibling of `sink`.
+    extra_sinks=(Site(0x685520, 0xAA0103F6, 0x685524, "BL"),),   # MOV X22,X1
     string_wraps=(
         0x3C9620,   # activity log: header "Все игроки", sort labels
         0x2E9B00,   # session events: "Запуск игры", "Сворачивание игры", "Закрытие игры", ...

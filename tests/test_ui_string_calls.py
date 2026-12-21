@@ -49,7 +49,7 @@ def synthetic_nro():
     data[0xF0:0xF4] = b"MOD0"
     struct.pack_into("<I", data, V.bss_end[0], V.bss_end[1])
     struct.pack_into("<III", data, 0x30, len(data), 0, 0x1274000 - len(data))
-    for site in (V.reader, V.fmt, V.glog, V.ctor, V.sink):
+    for site in (V.reader, V.fmt, V.glog, V.ctor, V.sink, *V.extra_sinks):
         struct.pack_into("<I", data, site.addr, site.insn)
     struct.pack_into("<I", data, V.font_init_call, enc_bl(V.font_init_call, V.font_memcpy))
     for addr in V.ctors:
@@ -354,7 +354,7 @@ class UiStringEmulationTests(unittest.TestCase):
                 self.assertEqual(bytes(mu.mem_read(HEAP + 0x100, len(raw))), raw)
 
     def test_changes_stay_in_cave_and_configured_sites(self):
-        allowed = [s.addr for s in (V.reader, V.fmt, V.glog, V.ctor, V.sink)]
+        allowed = [s.addr for s in (V.reader, V.fmt, V.glog, V.ctor, V.sink, *V.extra_sinks)]
         allowed += [*V.ctors, V.bss_end[0], *(c.addr for c in V.string_calls),
                     *V.string_wraps, *V.pad_clamps, *V.pad_shifts, *V.pad_fits, V.font_init_call]
         for i, (before, after) in enumerate(zip(self.input, self.nro)):

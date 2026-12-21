@@ -1465,3 +1465,26 @@ Android extensions: ,Android extensions:
 \x1b[32;1mТайтл установлен\x1b[37;1m,\x1b[32;1mTitle installed\x1b[37;1m
 \x1b[32;1mТайтл установлен,\x1b[32;1mTitle installed
 Патчить версию в meta  : ,Patch version in meta   :
+\x1b[31;1mОтсутствуют ES сигпатчи!\x1b[37;1m,\x1b[31;1mES sigpatches are missing!\x1b[37;1m
+\x1b[31;1mОтсутствуют ES сигпатчи!,\x1b[31;1mES sigpatches are missing!
+[31;1mОтсутствуют ES сигпатчи!\x1b[37;1m,[31;1mES sigpatches are missing!\x1b[37;1m
+[31;1mОтсутствуют ES сигпатчи!,[31;1mES sigpatches are missing!
+\x1b[31;1mВо время установки тикетов были ошибки. Проверьте наличие ES сигпатчей\x1b[37;1m,\x1b[31;1mErrors occurred during ticket installation. Check for ES sigpatches\x1b[37;1m
+\x1b[31;1mВо время установки тикетов были ошибки. Проверьте наличие ES сигпатчей,\x1b[31;1mErrors occurred during ticket installation. Check for ES sigpatches
+[31;1mВо время установки тикетов были ошибки. Проверьте наличие ES сигпатчей\x1b[37;1m,[31;1mErrors occurred during ticket installation. Check for ES sigpatches\x1b[37;1m
+[31;1mВо время установки тикетов были ошибки. Проверьте наличие ES сигпатчей,[31;1mErrors occurred during ticket installation. Check for ES sigpatches
+\x1b[31;1mВО ВРЕМЯ ПЕРЕДАЧИ ФАЙЛА НАЙДЕНЫ ОШИБКИ. УСТАНОВКА ПРЕРВАНА\x1b[37;1m,\x1b[31;1mERRORS FOUND DURING FILE TRANSFER. INSTALLATION ABORTED\x1b[37;1m
+\x1b[31;1mВО ВРЕМЯ ПЕРЕДАЧИ ФАЙЛА НАЙДЕНЫ ОШИБКИ. УСТАНОВКА ПРЕРВАНА,\x1b[31;1mERRORS FOUND DURING FILE TRANSFER. INSTALLATION ABORTED
+[31;1mВО ВРЕМЯ ПЕРЕДАЧИ ФАЙЛА НАЙДЕНЫ ОШИБКИ. УСТАНОВКА ПРЕРВАНА\x1b[37;1m,[31;1mERRORS FOUND DURING FILE TRANSFER. INSTALLATION ABORTED\x1b[37;1m
+[31;1mВО ВРЕМЯ ПЕРЕДАЧИ ФАЙЛА НАЙДЕНЫ ОШИБКИ. УСТАНОВКА ПРЕРВАНА,[31;1mERRORS FOUND DURING FILE TRANSFER. INSTALLATION ABORTED
+\x1b[31;1mУстановка игры завершена\x1b[37;1m,\x1b[31;1mGame installation completed\x1b[37;1m
+\x1b[31;1mУстановка игры завершена,\x1b[31;1mGame installation completed
+[31;1mУстановка игры завершена\x1b[37;1m,[31;1mGame installation completed\x1b[37;1m
+[31;1mУстановка игры завершена,[31;1mGame installation completed
+[31;1m[ОШИБКА]\x1b[37;1m,[31;1m[ERROR]\x1b[37;1m
+[31;1m[ОШИБКА],[31;1m[ERROR]
+\x1b[38;2;255;128;0m[НОВЫЙ КЛЮЧ: МОЖНО ПРОПАТЧИТЬ]\x1b[37;1m,\x1b[38;2;255;128;0m[NEW KEY: CAN BE PATCHED]\x1b[37;1m
+\x1b[38;2;255;128;0m[НОВЫЙ КЛЮЧ: МОЖНО ПРОПАТЧИТЬ],\x1b[38;2;255;128;0m[NEW KEY: CAN BE PATCHED]
+[38;2;255;128;0m[НОВЫЙ КЛЮЧ: МОЖНО ПРОПАТЧИТЬ]\x1b[37;1m,[38;2;255;128;0m[NEW KEY: CAN BE PATCHED]\x1b[37;1m
+[38;2;255;128;0m[НОВЫЙ КЛЮЧ: МОЖНО ПРОПАТЧИТЬ],[38;2;255;128;0m[NEW KEY: CAN BE PATCHED]
+(скорость не определена),(speed undefined)

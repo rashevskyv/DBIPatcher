@@ -1465,3 +1465,26 @@ Android extensions: ,Android extensions:
 \x1b[32;1mТайтл установлен\x1b[37;1m,\x1b[32;1mTitolo installato\x1b[37;1m
 \x1b[32;1mТайтл установлен,\x1b[32;1mTitolo installato
 Патчить версию в meta  : ,Patch versione in meta          :
+\x1b[31;1mОтсутствуют ES сигпатчи!\x1b[37;1m,\x1b[31;1mMancano i sigpatch ES!\x1b[37;1m
+\x1b[31;1mОтсутствуют ES сигпатчи!,\x1b[31;1mMancano i sigpatch ES!
+[31;1mОтсутствуют ES сигпатчи!\x1b[37;1m,[31;1mMancano i sigpatch ES!\x1b[37;1m
+[31;1mОтсутствуют ES сигпатчи!,[31;1mMancano i sigpatch ES!
+\x1b[31;1mВо время установки тикетов были ошибки. Проверьте наличие ES сигпатчей\x1b[37;1m,\x1b[31;1mSi sono verificati errori durante l'installazione dei ticket. Verificare la presenza di sigpatch ES\x1b[37;1m
+\x1b[31;1mВо время установки тикетов были ошибки. Проверьте наличие ES сигпатчей,\x1b[31;1mSi sono verificati errori durante l'installazione dei ticket. Verificare la presenza di sigpatch ES
+[31;1mВо время установки тикетов были ошибки. Проверьте наличие ES сигпатчей\x1b[37;1m,[31;1mSi sono verificati errori durante l'installazione dei ticket. Verificare la presenza di sigpatch ES\x1b[37;1m
+[31;1mВо время установки тикетов были ошибки. Проверьте наличие ES сигпатчей,[31;1mSi sono verificati errori durante l'installazione dei ticket. Verificare la presenza di sigpatch ES
+\x1b[31;1mВО ВРЕМЯ ПЕРЕДАЧИ ФАЙЛА НАЙДЕНЫ ОШИБКИ. УСТАНОВКА ПРЕРВАНА\x1b[37;1m,\x1b[31;1mERRORI RILEVATI DURANTE IL TRASFERIMENTO DEL FILE. INSTALLAZIONE INTERROTTA\x1b[37;1m
+\x1b[31;1mВО ВРЕМЯ ПЕРЕДАЧИ ФАЙЛА НАЙДЕНЫ ОШИБКИ. УСТАНОВКА ПРЕРВАНА,\x1b[31;1mERRORI RILEVATI DURANTE IL TRASFERIMENTO DEL FILE. INSTALLAZIONE INTERROTTA
+[31;1mВО ВРЕМЯ ПЕРЕДАЧИ ФАЙЛА НАЙДЕНЫ ОШИБКИ. УСТАНОВКА ПРЕРВАНА\x1b[37;1m,[31;1mERRORI RILEVATI DURANTE IL TRASFERIMENTO DEL FILE. INSTALLAZIONE INTERROTTA\x1b[37;1m
+[31;1mВО ВРЕМЯ ПЕРЕДАЧИ ФАЙЛА НАЙДЕНЫ ОШИБКИ. УСТАНОВКА ПРЕРВАНА,[31;1mERRORI RILEVATI DURANTE IL TRASFERIMENTO DEL FILE. INSTALLAZIONE INTERROTTA
+\x1b[31;1mУстановка игры завершена\x1b[37;1m,\x1b[31;1mInstallazione del gioco completata\x1b[37;1m
+\x1b[31;1mУстановка игры завершена,\x1b[31;1mInstallazione del gioco completata
+[31;1mУстановка игры завершена\x1b[37;1m,[31;1mInstallazione del gioco completata\x1b[37;1m
+[31;1mУстановка игры завершена,[31;1mInstallazione del gioco completata
+[31;1m[ОШИБКА]\x1b[37;1m,[31;1m[ERRORE]\x1b[37;1m
+[31;1m[ОШИБКА],[31;1m[ERRORE]
+\x1b[38;2;255;128;0m[НОВЫЙ КЛЮЧ: МОЖНО ПРОПАТЧИТЬ]\x1b[37;1m,\x1b[38;2;255;128;0m[NUOVA CHIAVE: PUÒ ESSERE PATCHATO]\x1b[37;1m
+\x1b[38;2;255;128;0m[НОВЫЙ КЛЮЧ: МОЖНО ПРОПАТЧИТЬ],\x1b[38;2;255;128;0m[NUOVA CHIAVE: PUÒ ESSERE PATCHATO]
+[38;2;255;128;0m[НОВЫЙ КЛЮЧ: МОЖНО ПРОПАТЧИТЬ]\x1b[37;1m,[38;2;255;128;0m[NUOVA CHIAVE: PUÒ ESSERE PATCHATO]\x1b[37;1m
+[38;2;255;128;0m[НОВЫЙ КЛЮЧ: МОЖНО ПРОПАТЧИТЬ],[38;2;255;128;0m[NUOVA CHIAVE: PUÒ ESSERE PATCHATO]
+(скорость не определена),(velocità non definita)

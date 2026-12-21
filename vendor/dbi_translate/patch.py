@@ -60,7 +60,8 @@ def patch_nro(v: Version, data: bytes):
         data[cave_start:cave_end] = bytes(cave_end - cave_start)
 
     for site, label in ((v.reader, "reader"), (v.fmt, "fmt"), (v.glog, "glog"),
-                        (v.ctor, "ctor"), (v.sink, "sink")):
+                        (v.ctor, "ctor"), (v.sink, "sink"),
+                        *((x, "extra sink") for x in v.extra_sinks)):
         _check_site(data, site, label)
     ctor_sites = [Site(a, CTOR_INSN, a + 4, "B") for a in v.ctors]
     for site in ctor_sites:
@@ -110,6 +111,10 @@ def patch_nro(v: Version, data: bytes):
     lg = assemble(glog_hook(v, px_base), addr); lg_base = addr; addr += len(lg)
     ch = assemble(ctor_hook(v, px_base), addr); ch_base = addr; addr += len(ch)
     sk = assemble(sink_hook(v, px_base), addr); sk_base = addr; addr += len(sk)
+    xs = []
+    for site in v.extra_sinks:
+        code = assemble(sink_hook(v, px_base, site.resume), addr)
+        xs.append((site, addr, code)); addr += len(code)
     rh = assemble(reader_hook(v, ld_base), addr); rh_base = addr; addr += len(rh)
     cl, cl_base = b"", 0
     if clamp_site_addrs:
@@ -167,6 +172,9 @@ def patch_nro(v: Version, data: bytes):
     data[ch_base:ch_base + len(ch)] = ch
     data[sk_base:sk_base + len(sk)] = sk
     data[rh_base:rh_base + len(rh)] = rh
+    for site, base, code in xs:
+        data[base:base + len(code)] = code
+        struct.pack_into("<I", data, site.addr, enc_bl(site.addr, base))
     if cl:
         data[cl_base:cl_base + len(cl)] = cl
     if sh:
@@ -204,7 +212,8 @@ def patch_nro(v: Version, data: bytes):
 
     _self_check(v, orig, data, addr,
                 {"fmt": fmt_base, "glog": lg_base, "ctor": ch_base, "sink": sk_base, "reader": rh_base},
-                list(zip(ctor_sites, stub_bases)) + wrap_stubs, ui_stubs, clamp_stubs)
+                list(zip(ctor_sites, stub_bases)) + wrap_stubs, ui_stubs,
+                clamp_stubs + [(site, base) for site, base, _ in xs])
 
     report = [
         f"path @ {path_addr:#x}  pool @ {pool_addr:#x}  shared_lookup @ {sl_base:#x}({len(sl)}B)  "

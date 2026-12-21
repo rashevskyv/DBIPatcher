@@ -10,6 +10,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+from capstone import CS_ARCH_ARM64, CS_MODE_LITTLE_ENDIAN, Cs
 import zstandard
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -135,7 +136,7 @@ class PatchDbiWrapperTests(unittest.TestCase):
         self.assertEqual(len(patched), len(data))
         font = find_embedded_font(bytearray(data))
         font_slot = range(font.offset, font.offset + font.compressed_size)
-        sites = {v.reader.addr, v.fmt.addr, v.glog.addr, v.ctor.addr, v.sink.addr, v.bss_end[0]}
+        sites = {v.reader.addr, v.fmt.addr, v.glog.addr, v.ctor.addr, v.sink.addr, v.bss_end[0], *(s.addr for s in v.extra_sinks)}
         sites.update(v.ctors)
         sites.update(call.addr for call in v.string_calls)
         sites.update(v.string_wraps)
@@ -144,6 +145,13 @@ class PatchDbiWrapperTests(unittest.TestCase):
         sites.update(v.pad_fits)
         if v.font_init_call:
             sites.add(v.font_init_call)
+        for site in v.extra_sinks:   # sibling sink: BL to a hook that re-runs the insn and resumes
+            md = Cs(CS_ARCH_ARM64, CS_MODE_LITTLE_ENDIAN)
+            bl = next(md.disasm(patched[site.addr:site.addr + 4], site.addr))
+            hook = int(bl.op_str.lstrip("#"), 0)
+            tail = list(md.disasm(patched[hook + 0x28:hook + 0x30], hook + 0x28))
+            self.assertEqual((bl.mnemonic, tail[0].mnemonic, tail[0].op_str), ("bl", "mov", "x22, x1"))
+            self.assertEqual((tail[1].mnemonic, int(tail[1].op_str.lstrip("#"), 0)), ("b", site.resume))
         cave = range(*v.cave)
         changed = [i for i in range(len(data)) if data[i] != patched[i]]
         self.assertTrue(all(i in cave or i in font_slot or any(s <= i < s + 4 for s in sites)

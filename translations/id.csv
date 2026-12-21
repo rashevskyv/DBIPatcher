@@ -1465,3 +1465,26 @@ Android extensions: ,Android extensions:
 \x1b[32;1mТайтл установлен\x1b[37;1m,\x1b[32;1mTitle terpasang\x1b[37;1m
 \x1b[32;1mТайтл установлен,\x1b[32;1mTitle terpasang
 Патчить версию в meta  : ,Patch versi di meta     :
+\x1b[31;1mОтсутствуют ES сигпатчи!\x1b[37;1m,\x1b[31;1mSigpatch ES tidak ada!\x1b[37;1m
+\x1b[31;1mОтсутствуют ES сигпатчи!,\x1b[31;1mSigpatch ES tidak ada!
+[31;1mОтсутствуют ES сигпатчи!\x1b[37;1m,[31;1mSigpatch ES tidak ada!\x1b[37;1m
+[31;1mОтсутствуют ES сигпатчи!,[31;1mSigpatch ES tidak ada!
+\x1b[31;1mВо время установки тикетов были ошибки. Проверьте наличие ES сигпатчей\x1b[37;1m,\x1b[31;1mTerjadi error saat memasang ticket. Periksa sigpatch ES\x1b[37;1m
+\x1b[31;1mВо время установки тикетов были ошибки. Проверьте наличие ES сигпатчей,\x1b[31;1mTerjadi error saat memasang ticket. Periksa sigpatch ES
+[31;1mВо время установки тикетов были ошибки. Проверьте наличие ES сигпатчей\x1b[37;1m,[31;1mTerjadi error saat memasang ticket. Periksa sigpatch ES\x1b[37;1m
+[31;1mВо время установки тикетов были ошибки. Проверьте наличие ES сигпатчей,[31;1mTerjadi error saat memasang ticket. Periksa sigpatch ES
+\x1b[31;1mВО ВРЕМЯ ПЕРЕДАЧИ ФАЙЛА НАЙДЕНЫ ОШИБКИ. УСТАНОВКА ПРЕРВАНА\x1b[37;1m,\x1b[31;1mDITEMUKAN ERROR SAAT TRANSFER FILE. PEMASANGAN DIBATALKAN\x1b[37;1m
+\x1b[31;1mВО ВРЕМЯ ПЕРЕДАЧИ ФАЙЛА НАЙДЕНЫ ОШИБКИ. УСТАНОВКА ПРЕРВАНА,\x1b[31;1mDITEMUKAN ERROR SAAT TRANSFER FILE. PEMASANGAN DIBATALKAN
+[31;1mВО ВРЕМЯ ПЕРЕДАЧИ ФАЙЛА НАЙДЕНЫ ОШИБКИ. УСТАНОВКА ПРЕРВАНА\x1b[37;1m,[31;1mDITEMUKAN ERROR SAAT TRANSFER FILE. PEMASANGAN DIBATALKAN\x1b[37;1m
+[31;1mВО ВРЕМЯ ПЕРЕДАЧИ ФАЙЛА НАЙДЕНЫ ОШИБКИ. УСТАНОВКА ПРЕРВАНА,[31;1mDITEMUKAN ERROR SAAT TRANSFER FILE. PEMASANGAN DIBATALKAN
+\x1b[31;1mУстановка игры завершена\x1b[37;1m,\x1b[31;1mPemasangan game selesai\x1b[37;1m
+\x1b[31;1mУстановка игры завершена,\x1b[31;1mPemasangan game selesai
+[31;1mУстановка игры завершена\x1b[37;1m,[31;1mPemasangan game selesai\x1b[37;1m
+[31;1mУстановка игры завершена,[31;1mPemasangan game selesai
+[31;1m[ОШИБКА]\x1b[37;1m,[31;1m[ERROR]\x1b[37;1m
+[31;1m[ОШИБКА],[31;1m[ERROR]
+\x1b[38;2;255;128;0m[НОВЫЙ КЛЮЧ: МОЖНО ПРОПАТЧИТЬ]\x1b[37;1m,\x1b[38;2;255;128;0m[KUNCI BARU: BISA DIPATCH]\x1b[37;1m
+\x1b[38;2;255;128;0m[НОВЫЙ КЛЮЧ: МОЖНО ПРОПАТЧИТЬ],\x1b[38;2;255;128;0m[KUNCI BARU: BISA DIPATCH]
+[38;2;255;128;0m[НОВЫЙ КЛЮЧ: МОЖНО ПРОПАТЧИТЬ]\x1b[37;1m,[38;2;255;128;0m[KUNCI BARU: BISA DIPATCH]\x1b[37;1m
+[38;2;255;128;0m[НОВЫЙ КЛЮЧ: МОЖНО ПРОПАТЧИТЬ],[38;2;255;128;0m[KUNCI BARU: BISA DIPATCH]
+(скорость не определена),(kecepatan tidak diketahui)
