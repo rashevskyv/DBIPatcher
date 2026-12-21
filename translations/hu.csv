@@ -1465,3 +1465,27 @@ Android extensions: ,Android-bővítmények:
 \x1b[32;1mТайтл установлен\x1b[37;1m,\x1b[32;1mA cím telepítve van\x1b[37;1m
 \x1b[32;1mТайтл установлен,\x1b[32;1mA cím telepítve van
 Патчить версию в meta  : ,Verzió módosítása a metaadatokban :
+\x1b[31;1mОтсутствуют ES сигпатчи!\x1b[37;1m,\x1b[31;1mHiányoznak az ES-aláírásjavítások!\x1b[37;1m
+[31;1mОтсутствуют ES сигпатчи!\x1b[37;1m,\x1b[31;1mHiányoznak az ES-aláírásjavítások!\x1b[37;1m
+\x1b[31;1mОтсутствуют ES сигпатчи!,\x1b[31;1mHiányoznak az ES-aláírásjavítások!
+[31;1mОтсутствуют ES сигпатчи!,\x1b[31;1mHiányoznak az ES-aláírásjavítások!
+\x1b[31;1mВо время установки тикетов были ошибки. Проверьте наличие ES сигпатчей\x1b[37;1m,\x1b[31;1mHiba a licencjegy telepítésekor. Ellenőrizd az ES-aláírásjavításokat\x1b[37;1m
+[31;1mВо время установки тикетов были ошибки. Проверьте наличие ES сигпатчей\x1b[37;1m,\x1b[31;1mHiba a licencjegy telepítésekor. Ellenőrizd az ES-aláírásjavításokat\x1b[37;1m
+\x1b[31;1mВо время установки тикетов были ошибки. Проверьте наличие ES сигпатчей,\x1b[31;1mHiba a licencjegy telepítésekor. Ellenőrizd az ES-aláírásjavításokat
+[31;1mВо время установки тикетов были ошибки. Проверьте наличие ES сигпатчей,\x1b[31;1mHiba a licencjegy telepítésekor. Ellenőrizd az ES-aláírásjavításokat
+\x1b[31;1mВО ВРЕМЯ ПЕРЕДАЧИ ФАЙЛА НАЙДЕНЫ ОШИБКИ. УСТАНОВКА ПРЕРВАНА\x1b[37;1m,\x1b[31;1mHIBA TÖRTÉNT A FÁJLÁTVITEL SORÁN. A TELEPÍTÉS MEGSZAKADT\x1b[37;1m
+[31;1mВО ВРЕМЯ ПЕРЕДАЧИ ФАЙЛА НАЙДЕНЫ ОШИБКИ. УСТАНОВКА ПРЕРВАНА\x1b[37;1m,\x1b[31;1mHIBA TÖRTÉNT A FÁJLÁTVITEL SORÁN. A TELEPÍTÉS MEGSZAKADT\x1b[37;1m
+\x1b[31;1mВО ВРЕМЯ ПЕРЕДАЧИ ФАЙЛА НАЙДЕНЫ ОШИБКИ. УСТАНОВКА ПРЕРВАНА,\x1b[31;1mHIBA TÖRTÉNT A FÁJLÁTVITEL SORÁN. A TELEPÍTÉS MEGSZAKADT
+[31;1mВО ВРЕМЯ ПЕРЕДАЧИ ФАЙЛА НАЙДЕНЫ ОШИБКИ. УСТАНОВКА ПРЕРВАНА,\x1b[31;1mHIBA TÖRTÉNT A FÁJLÁTVITEL SORÁN. A TELEPÍTÉS MEGSZAKADT
+\x1b[31;1mУстановка игры завершена\x1b[37;1m,\x1b[31;1mA játék telepítése befejeződött\x1b[37;1m
+[31;1mУстановка игры завершена\x1b[37;1m,\x1b[31;1mA játék telepítése befejeződött\x1b[37;1m
+\x1b[31;1mУстановка игры завершена,\x1b[31;1mA játék telepítése befejeződött
+[31;1mУстановка игры завершена,\x1b[31;1mA játék telepítése befejeződött
+[31;1m[ОШИБКА]\x1b[37;1m,\x1b[31;1m[HIBA]\x1b[37;1m
+[31;1m[ОШИБКА],\x1b[31;1m[HIBA]
+[НОВЫЙ КЛЮЧ: МОЖНО ПРОПАТЧИТЬ],[ÚJ KULCS: PATCHELHETŐ]
+\x1b[38;2;255;128;0m[НОВЫЙ КЛЮЧ: МОЖНО ПРОПАТЧИТЬ]\x1b[37;1m,\x1b[38;2;255;128;0m[ÚJ KULCS: PATCHELHETŐ]\x1b[37;1m
+[38;2;255;128;0m[НОВЫЙ КЛЮЧ: МОЖНО ПРОПАТЧИТЬ]\x1b[37;1m,\x1b[38;2;255;128;0m[ÚJ KULCS: PATCHELHETŐ]\x1b[37;1m
+\x1b[38;2;255;128;0m[НОВЫЙ КЛЮЧ: МОЖНО ПРОПАТЧИТЬ],\x1b[38;2;255;128;0m[ÚJ KULCS: PATCHELHETŐ]
+[38;2;255;128;0m[НОВЫЙ КЛЮЧ: МОЖНО ПРОПАТЧИТЬ],\x1b[38;2;255;128;0m[ÚJ KULCS: PATCHELHETŐ]
+(скорость не определена),(ismeretlen sebesség)

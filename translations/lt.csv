@@ -1465,3 +1465,27 @@ Android extensions: ,Android extensions:
 \x1b[32;1mТайтл установлен\x1b[37;1m,\x1b[32;1mPavadinimas įdiegtas\x1b[37;1m
 \x1b[32;1mТайтл установлен,\x1b[32;1mPavadinimas įdiegtas
 Патчить версию в meta  : ,Pataisyti versiją meta          :
+\x1b[31;1mОтсутствуют ES сигпатчи!\x1b[37;1m,\x1b[31;1mTrūksta ES sigpatches!\x1b[37;1m
+[31;1mОтсутствуют ES сигпатчи!\x1b[37;1m,\x1b[31;1mTrūksta ES sigpatches!\x1b[37;1m
+\x1b[31;1mОтсутствуют ES сигпатчи!,\x1b[31;1mTrūksta ES sigpatches!
+[31;1mОтсутствуют ES сигпатчи!,\x1b[31;1mTrūksta ES sigpatches!
+\x1b[31;1mВо время установки тикетов были ошибки. Проверьте наличие ES сигпатчей\x1b[37;1m,"\x1b[31;1mĮdiegiant bilietus įvyko klaidų. Patikrinkite, ar yra ES sigpatches\x1b[37;1m"
+[31;1mВо время установки тикетов были ошибки. Проверьте наличие ES сигпатчей\x1b[37;1m,"\x1b[31;1mĮdiegiant bilietus įvyko klaidų. Patikrinkite, ar yra ES sigpatches\x1b[37;1m"
+\x1b[31;1mВо время установки тикетов были ошибки. Проверьте наличие ES сигпатчей,"\x1b[31;1mĮdiegiant bilietus įvyko klaidų. Patikrinkite, ar yra ES sigpatches"
+[31;1mВо время установки тикетов были ошибки. Проверьте наличие ES сигпатчей,"\x1b[31;1mĮdiegiant bilietus įvyko klaidų. Patikrinkite, ar yra ES sigpatches"
+\x1b[31;1mВО ВРЕМЯ ПЕРЕДАЧИ ФАЙЛА НАЙДЕНЫ ОШИБКИ. УСТАНОВКА ПРЕРВАНА\x1b[37;1m,\x1b[31;1mPERKELIANT FAILĄ RASTA KLAIDŲ. DIEGIMAS NUTRAUKTAS\x1b[37;1m
+[31;1mВО ВРЕМЯ ПЕРЕДАЧИ ФАЙЛА НАЙДЕНЫ ОШИБКИ. УСТАНОВКА ПРЕРВАНА\x1b[37;1m,\x1b[31;1mPERKELIANT FAILĄ RASTA KLAIDŲ. DIEGIMAS NUTRAUKTAS\x1b[37;1m
+\x1b[31;1mВО ВРЕМЯ ПЕРЕДАЧИ ФАЙЛА НАЙДЕНЫ ОШИБКИ. УСТАНОВКА ПРЕРВАНА,\x1b[31;1mPERKELIANT FAILĄ RASTA KLAIDŲ. DIEGIMAS NUTRAUKTAS
+[31;1mВО ВРЕМЯ ПЕРЕДАЧИ ФАЙЛА НАЙДЕНЫ ОШИБКИ. УСТАНОВКА ПРЕРВАНА,\x1b[31;1mPERKELIANT FAILĄ RASTA KLAIDŲ. DIEGIMAS NUTRAUKTAS
+\x1b[31;1mУстановка игры завершена\x1b[37;1m,\x1b[31;1mŽaidimo diegimas baigtas\x1b[37;1m
+[31;1mУстановка игры завершена\x1b[37;1m,\x1b[31;1mŽaidimo diegimas baigtas\x1b[37;1m
+\x1b[31;1mУстановка игры завершена,\x1b[31;1mŽaidimo diegimas baigtas
+[31;1mУстановка игры завершена,\x1b[31;1mŽaidimo diegimas baigtas
+[31;1m[ОШИБКА]\x1b[37;1m,\x1b[31;1m[KLAIDA]\x1b[37;1m
+[31;1m[ОШИБКА],\x1b[31;1m[KLAIDA]
+[НОВЫЙ КЛЮЧ: МОЖНО ПРОПАТЧИТЬ],[NAUJAS RAKTAS: GALIMA PATCHINTI]
+\x1b[38;2;255;128;0m[НОВЫЙ КЛЮЧ: МОЖНО ПРОПАТЧИТЬ]\x1b[37;1m,\x1b[38;2;255;128;0m[NAUJAS RAKTAS: GALIMA PATCHINTI]\x1b[37;1m
+[38;2;255;128;0m[НОВЫЙ КЛЮЧ: МОЖНО ПРОПАТЧИТЬ]\x1b[37;1m,\x1b[38;2;255;128;0m[NAUJAS RAKTAS: GALIMA PATCHINTI]\x1b[37;1m
+\x1b[38;2;255;128;0m[НОВЫЙ КЛЮЧ: МОЖНО ПРОПАТЧИТЬ],\x1b[38;2;255;128;0m[NAUJAS RAKTAS: GALIMA PATCHINTI]
+[38;2;255;128;0m[НОВЫЙ КЛЮЧ: МОЖНО ПРОПАТЧИТЬ],\x1b[38;2;255;128;0m[NAUJAS RAKTAS: GALIMA PATCHINTI]
+(скорость не определена),(greitis nenustatytas)

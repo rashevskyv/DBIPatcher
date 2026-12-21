@@ -90,3 +90,4 @@ Each item: symptom → cause → fix.
 - The header line `Имя  Автор  Версия  Язык` (issue #25 §2) is not in the dictionary: it needs the exact padding from a screenshot.
 - Why hooking the `0x4F2910`–`0x5BC160` ctor copies hangs DBI 912.
 - Launching a second DBI NRO (`DBI_good.nro`) from Kefir Hub crashed a Kefir Hub thread (crash report 2026-10-15 15:47: instruction abort outside the DBI module while DBI's main thread ran normally).
+- 921 MTP install log line `Создание объекта: <path>` (issue #39) stays Russian although `Создание объекта: ` is in the table. No sink or glog hook sees it; it is probably built in a TU-local helper or an MTP log routine, like items 11 and 12. It needs a new `string_calls` or `string_wraps` entry for 921, found with Ghidra on the 921 NRO. Not done yet.

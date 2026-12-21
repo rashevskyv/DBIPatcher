@@ -1465,3 +1465,27 @@ Android extensions: ,Android extensions:
 \x1b[32;1mТайтл установлен\x1b[37;1m,\x1b[32;1mNosaukums instalēts\x1b[37;1m
 \x1b[32;1mТайтл установлен,\x1b[32;1mNosaukums instalēts
 Патчить версию в meta  : ,Labot versiju meta           :
+\x1b[31;1mОтсутствуют ES сигпатчи!\x1b[37;1m,\x1b[31;1mTrūkst ES sigpatches!\x1b[37;1m
+[31;1mОтсутствуют ES сигпатчи!\x1b[37;1m,\x1b[31;1mTrūkst ES sigpatches!\x1b[37;1m
+\x1b[31;1mОтсутствуют ES сигпатчи!,\x1b[31;1mTrūkst ES sigpatches!
+[31;1mОтсутствуют ES сигпатчи!,\x1b[31;1mTrūkst ES sigpatches!
+\x1b[31;1mВо время установки тикетов были ошибки. Проверьте наличие ES сигпатчей\x1b[37;1m,\x1b[31;1mBiļešu instalēšanas laikā radās kļūdas. Pārbaudiet ES sigpatches esamību\x1b[37;1m
+[31;1mВо время установки тикетов были ошибки. Проверьте наличие ES сигпатчей\x1b[37;1m,\x1b[31;1mBiļešu instalēšanas laikā radās kļūdas. Pārbaudiet ES sigpatches esamību\x1b[37;1m
+\x1b[31;1mВо время установки тикетов были ошибки. Проверьте наличие ES сигпатчей,\x1b[31;1mBiļešu instalēšanas laikā radās kļūdas. Pārbaudiet ES sigpatches esamību
+[31;1mВо время установки тикетов были ошибки. Проверьте наличие ES сигпатчей,\x1b[31;1mBiļešu instalēšanas laikā radās kļūdas. Pārbaudiet ES sigpatches esamību
+\x1b[31;1mВО ВРЕМЯ ПЕРЕДАЧИ ФАЙЛА НАЙДЕНЫ ОШИБКИ. УСТАНОВКА ПРЕРВАНА\x1b[37;1m,\x1b[31;1mFAILA PĀRSŪTĪŠANAS LAIKĀ ATRASTAS KĻŪDAS. INSTALĒŠANA PĀRTRAUKTA\x1b[37;1m
+[31;1mВО ВРЕМЯ ПЕРЕДАЧИ ФАЙЛА НАЙДЕНЫ ОШИБКИ. УСТАНОВКА ПРЕРВАНА\x1b[37;1m,\x1b[31;1mFAILA PĀRSŪTĪŠANAS LAIKĀ ATRASTAS KĻŪDAS. INSTALĒŠANA PĀRTRAUKTA\x1b[37;1m
+\x1b[31;1mВО ВРЕМЯ ПЕРЕДАЧИ ФАЙЛА НАЙДЕНЫ ОШИБКИ. УСТАНОВКА ПРЕРВАНА,\x1b[31;1mFAILA PĀRSŪTĪŠANAS LAIKĀ ATRASTAS KĻŪDAS. INSTALĒŠANA PĀRTRAUKTA
+[31;1mВО ВРЕМЯ ПЕРЕДАЧИ ФАЙЛА НАЙДЕНЫ ОШИБКИ. УСТАНОВКА ПРЕРВАНА,\x1b[31;1mFAILA PĀRSŪTĪŠANAS LAIKĀ ATRASTAS KĻŪDAS. INSTALĒŠANA PĀRTRAUKTA
+\x1b[31;1mУстановка игры завершена\x1b[37;1m,\x1b[31;1mSpēles instalēšana pabeigta\x1b[37;1m
+[31;1mУстановка игры завершена\x1b[37;1m,\x1b[31;1mSpēles instalēšana pabeigta\x1b[37;1m
+\x1b[31;1mУстановка игры завершена,\x1b[31;1mSpēles instalēšana pabeigta
+[31;1mУстановка игры завершена,\x1b[31;1mSpēles instalēšana pabeigta
+[31;1m[ОШИБКА]\x1b[37;1m,\x1b[31;1m[KĻŪDA]\x1b[37;1m
+[31;1m[ОШИБКА],\x1b[31;1m[KĻŪDA]
+[НОВЫЙ КЛЮЧ: МОЖНО ПРОПАТЧИТЬ],[JAUNA ATSLĒGA: VAR PATCHOT]
+\x1b[38;2;255;128;0m[НОВЫЙ КЛЮЧ: МОЖНО ПРОПАТЧИТЬ]\x1b[37;1m,\x1b[38;2;255;128;0m[JAUNA ATSLĒGA: VAR PATCHOT]\x1b[37;1m
+[38;2;255;128;0m[НОВЫЙ КЛЮЧ: МОЖНО ПРОПАТЧИТЬ]\x1b[37;1m,\x1b[38;2;255;128;0m[JAUNA ATSLĒGA: VAR PATCHOT]\x1b[37;1m
+\x1b[38;2;255;128;0m[НОВЫЙ КЛЮЧ: МОЖНО ПРОПАТЧИТЬ],\x1b[38;2;255;128;0m[JAUNA ATSLĒGA: VAR PATCHOT]
+[38;2;255;128;0m[НОВЫЙ КЛЮЧ: МОЖНО ПРОПАТЧИТЬ],\x1b[38;2;255;128;0m[JAUNA ATSLĒGA: VAR PATCHOT]
+(скорость не определена),(ātrums nav noteikts)

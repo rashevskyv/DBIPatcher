@@ -1465,3 +1465,27 @@ Android extensions: ,Android extensions:
 \x1b[32;1mТайтл установлен\x1b[37;1m,\x1b[32;1mBaşlık yüklendi\x1b[37;1m
 \x1b[32;1mТайтл установлен,\x1b[32;1mBaşlık yüklendi
 Патчить версию в meta  : ,Yama meta sürümü         :
+\x1b[31;1mОтсутствуют ES сигпатчи!\x1b[37;1m,\x1b[31;1mES sig yamaları eksik!\x1b[37;1m
+[31;1mОтсутствуют ES сигпатчи!\x1b[37;1m,\x1b[31;1mES sig yamaları eksik!\x1b[37;1m
+\x1b[31;1mОтсутствуют ES сигпатчи!,\x1b[31;1mES sig yamaları eksik!
+[31;1mОтсутствуют ES сигпатчи!,\x1b[31;1mES sig yamaları eksik!
+\x1b[31;1mВо время установки тикетов были ошибки. Проверьте наличие ES сигпатчей\x1b[37;1m,\x1b[31;1mBilet kurulumu sırasında hatalar oluştu. ES işaret yamalarını kontrol edin\x1b[37;1m
+[31;1mВо время установки тикетов были ошибки. Проверьте наличие ES сигпатчей\x1b[37;1m,\x1b[31;1mBilet kurulumu sırasında hatalar oluştu. ES işaret yamalarını kontrol edin\x1b[37;1m
+\x1b[31;1mВо время установки тикетов были ошибки. Проверьте наличие ES сигпатчей,\x1b[31;1mBilet kurulumu sırasında hatalar oluştu. ES işaret yamalarını kontrol edin
+[31;1mВо время установки тикетов были ошибки. Проверьте наличие ES сигпатчей,\x1b[31;1mBilet kurulumu sırasında hatalar oluştu. ES işaret yamalarını kontrol edin
+\x1b[31;1mВО ВРЕМЯ ПЕРЕДАЧИ ФАЙЛА НАЙДЕНЫ ОШИБКИ. УСТАНОВКА ПРЕРВАНА\x1b[37;1m,\x1b[31;1mDOSYA AKTARIMI SIRASINDA BULUNAN HATALAR. KURULUM İPTAL EDİLDİ\x1b[37;1m
+[31;1mВО ВРЕМЯ ПЕРЕДАЧИ ФАЙЛА НАЙДЕНЫ ОШИБКИ. УСТАНОВКА ПРЕРВАНА\x1b[37;1m,\x1b[31;1mDOSYA AKTARIMI SIRASINDA BULUNAN HATALAR. KURULUM İPTAL EDİLDİ\x1b[37;1m
+\x1b[31;1mВО ВРЕМЯ ПЕРЕДАЧИ ФАЙЛА НАЙДЕНЫ ОШИБКИ. УСТАНОВКА ПРЕРВАНА,\x1b[31;1mDOSYA AKTARIMI SIRASINDA BULUNAN HATALAR. KURULUM İPTAL EDİLDİ
+[31;1mВО ВРЕМЯ ПЕРЕДАЧИ ФАЙЛА НАЙДЕНЫ ОШИБКИ. УСТАНОВКА ПРЕРВАНА,\x1b[31;1mDOSYA AKTARIMI SIRASINDA BULUNAN HATALAR. KURULUM İPTAL EDİLDİ
+\x1b[31;1mУстановка игры завершена\x1b[37;1m,\x1b[31;1mOyunun kurulumu tamamlandı\x1b[37;1m
+[31;1mУстановка игры завершена\x1b[37;1m,\x1b[31;1mOyunun kurulumu tamamlandı\x1b[37;1m
+\x1b[31;1mУстановка игры завершена,\x1b[31;1mOyunun kurulumu tamamlandı
+[31;1mУстановка игры завершена,\x1b[31;1mOyunun kurulumu tamamlandı
+[31;1m[ОШИБКА]\x1b[37;1m,\x1b[31;1m[HATA]\x1b[37;1m
+[31;1m[ОШИБКА],\x1b[31;1m[HATA]
+[НОВЫЙ КЛЮЧ: МОЖНО ПРОПАТЧИТЬ],[YENİ ANAHTAR: YAMALANABİLİR]
+\x1b[38;2;255;128;0m[НОВЫЙ КЛЮЧ: МОЖНО ПРОПАТЧИТЬ]\x1b[37;1m,\x1b[38;2;255;128;0m[YENİ ANAHTAR: YAMALANABİLİR]\x1b[37;1m
+[38;2;255;128;0m[НОВЫЙ КЛЮЧ: МОЖНО ПРОПАТЧИТЬ]\x1b[37;1m,\x1b[38;2;255;128;0m[YENİ ANAHTAR: YAMALANABİLİR]\x1b[37;1m
+\x1b[38;2;255;128;0m[НОВЫЙ КЛЮЧ: МОЖНО ПРОПАТЧИТЬ],\x1b[38;2;255;128;0m[YENİ ANAHTAR: YAMALANABİLİR]
+[38;2;255;128;0m[НОВЫЙ КЛЮЧ: МОЖНО ПРОПАТЧИТЬ],\x1b[38;2;255;128;0m[YENİ ANAHTAR: YAMALANABİLİR]
+(скорость не определена),(hız tanımsız)
