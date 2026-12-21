@@ -1795,25 +1795,7 @@ def cmd_deploy() -> None:
             print(f"  [WARN] No patched NRO found for version {dbi_ver}")
         else:
             print(f"  [COPY] Using: {patched_nro.name}")
-            # Copy to D:\git\dev\_kefir\kefir\switch\DBI\DBI.nro
-            kefir_dir = Path("D:/git/dev/_kefir/kefir/switch/DBI")
-            kefir_dir.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(patched_nro, kefir_dir / "DBI.nro")
-            print(f"  [COPY] {patched_nro.name} -> {kefir_dir / 'DBI.nro'}")
-
-            # Copy translation_en.bin to D:\git\dev\_kefir\kefir\switch\DBI\translation.bin
-            en_bin = OUTPUT_DIR / "translation_en.bin"
             min_threshold = get_translation_size_threshold()
-            if en_bin.exists():
-                en_bin, en_sz = verify_and_regenerate_translation("en", en_bin, min_threshold)
-                shutil.copy2(en_bin, kefir_dir / "translation.bin")
-                copied_en = kefir_dir / "translation.bin"
-                if copied_en.stat().st_size < min_threshold:
-                    raise ExportError(f"Copied Kefir translation.bin is undersized: {copied_en.stat().st_size} bytes!")
-                print(f"  [COPY] translation_en.bin ({round(en_sz / 1024, 2)} KB) -> {copied_en}")
-            else:
-                print(f"  [WARN] translation_en.bin not found")
-
             # Copy translation_ua.bin to E:\Switch\addons\switch\DBI\translation.bin
             ua_bin = OUTPUT_DIR / "translation_ua.bin"
             if ua_bin.exists():
