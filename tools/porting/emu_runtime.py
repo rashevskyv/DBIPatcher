@@ -45,7 +45,10 @@ def model_pfxsfx(K, V, b):
     if s in V:
         return b
     if s in K:
-        return K[s]
+        # a skipped ESC is kept, or "[31;1m..." would be drawn as text (issue #39)
+        esc = lead[-1:] == b"\x1b" and K[s][:1] != b"\x1b"
+        out = lead + K[s] if esc else K[s]
+        return out if len(out) <= 0x200 else b
     if len(s) > 0x100 or len(s) < 2 or not any(c >= 0x80 for c in s):
         return b
     p = next((n for n in range(len(s), 1, -1) if s[:n] in K and
@@ -60,6 +63,16 @@ def model_pfxsfx(K, V, b):
     if len(out) > 0x200:
         return b
     return out
+
+
+def model_lines(K, V, b):
+    """pfxsfx on the whole text, else on each line of a text of at most 0x200 bytes."""
+    out = model_pfxsfx(K, V, b)
+    if out != b or b"\n" not in b or len(b) > 0x200:
+        return out
+    parts = [model_pfxsfx(K, V, p) for p in b.split(b"\n")]
+    out = b"\n".join(parts)
+    return out if len(out) <= 0x200 and all(len(x) < 0x200 for x in parts) else b
 
 
 def model_ctor(K, V, buf, n):
@@ -197,6 +210,16 @@ def corpus(K, V, step=7):
             "Общее время игры      : - (2)".encode(), "Языки: RU,EN".encode(),
             "Дамп на SD".encode(), "Данные".encode(), "привет".encode(), b"hello", b""]
     return [c for c in out if len(c) <= 0x180]
+
+
+def lines_corpus(K, V, step=7):
+    """Texts of several lines, with a phrase on the first, middle or last one."""
+    out = corpus(K, V, step)
+    for k in sorted(K)[::step]:
+        out += [b"[5: SD Card install]\n" + k + b"/a.nsp", b"a.nca \x1b[31;1m" + k + b"\x1b[37;1m\nb",
+                k + b"\n" + k + b" 42\n", b"\n\n" + k, b"x" * 0x1D0 + b"\n" + k]
+    out += [b"\n", b"a\nb", b"[x]\n", "[привіт]\nпривіт".encode()]
+    return [c for c in out if len(c) <= 0x280]
 
 
 def ctor_corpus(K, V, step=5):

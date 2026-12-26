@@ -546,7 +546,8 @@ def make_pfxsfx(v: Version, sl_addr, vl_addr):
     0. Skip a leading run of control bytes (<0x20): in-place progress lines carry a leading
        \\r cursor-reset. x28 keeps the original ptr; a miss returns (x28, full len) so the \\r
        survives, a hit re-prepends the skipped bytes.
-    1. exact lookup.
+    1. exact lookup. A hit after a skipped ESC keeps the ESC (rebuilt in SCRATCH) unless the
+       translation brings its own: without it "[31;1m..." is drawn as text.
     0b. text that already is a translation is returned unchanged (no second pass).
     2. gate: bail to the original unless len<=256 and a byte is >=0x80 (Cyrillic), keeping
        ASCII byte-progress off the O(len) scan.
@@ -570,7 +571,13 @@ def make_pfxsfx(v: Version, sl_addr, vl_addr):
         ("I", "cbnz x0, {miss}"),
         # (1) exact
         ("I", "mov x0, x19"), ("I", "mov x1, x20"), ("I", f"bl {sl_addr:#x}"),
-        ("I", "cbnz x0, {out}"),
+        ("I", "cbz x0, {gate}"),
+        ("I", "cmp x19, x28"), ("I", "b.eq {out}"),          # nothing skipped
+        ("I", "ldurb w9, [x19, #-1]"), ("I", "cmp w9, #0x1b"), ("I", "b.ne {out}"),
+        ("I", "ldrb w9, [x0]"), ("I", "cmp w9, #0x1b"), ("I", "b.eq {out}"),
+        ("I", "mov x21, x20"), ("I", "mov x22, x0"), ("I", "mov x23, x1"),   # whole-line prefix hit
+        ("I", "mov x24, #0"), ("I", "b {sfxd}"),
+        ("L", "gate"),
         # (2) gate
         ("I", "cmp x20, #0x100"), ("I", "b.hi {miss}"),
         ("I", "cmp x20, #2"), ("I", "b.lt {miss}"),
@@ -652,10 +659,84 @@ def make_pfxsfx(v: Version, sl_addr, vl_addr):
         ("I", "sub x9, x19, x28"), ("I", "add x1, x20, x9"), ("I", "mov x0, x28"),
         ("L", "out"),
         # hits arrive with x0/x1 already final (exact or prefix/suffix); the prefix/suffix
-        # path prepended any lead bytes itself. An exact hit after a lead skip drops the lead
-        # -- a cosmetic \r on a transient line; the N/N scan line is prefix/suffix and keeps it.
+        # path prepended any lead bytes itself. An exact hit after a lead skip drops a lead that
+        # does not end in ESC -- a cosmetic \r on a transient line; the N/N scan line is
+        # prefix/suffix and keeps it.
         ("I", "ldp x27, x28, [sp, #0x50]"), ("I", "ldp x25, x26, [sp, #0x40]"),
         ("I", "ldp x23, x24, [sp, #0x30]"), ("I", "ldp x21, x22, [sp, #0x20]"),
         ("I", "ldp x19, x20, [sp, #0x10]"), ("I", "ldp x29, x30, [sp], #0x60"),
+        ("I", "ret"),
+    ]
+
+
+LINES_BUF = 0x200   # SCRATCH holds at most this much
+
+
+def make_lines(v: Version, px_addr):
+    """lines(x0=data, x1=len) -> (x0=ptr, x1=len). pfxsfx for text that may hold several lines;
+    the console and log hooks call it. Preserves x19-x28.
+
+    pfxsfx only looks at both ends of its input, but DBI often writes several lines at once:
+    "[5: SD Card install]\\nСоздание объекта: <path>" (MTP) or "<status>\\n<size>\\n<size>"
+    (interrupted transfer), so a phrase in the middle was never found (issue #39). When the whole
+    text misses and holds a newline, run pfxsfx on each line and join the results. The result is
+    built on the stack, because every pfxsfx hit reuses SCRATCH, and copied to SCRATCH at the end.
+    Text longer than LINES_BUF, or that would grow past it, stays as it is. Text already in
+    SCRATCH is the output of an earlier hook and is not split again."""
+    return [
+        ("I", "stp x29, x30, [sp, #-0x50]!"), ("I", "mov x29, sp"),
+        ("I", "stp x19, x20, [sp, #0x10]"), ("I", "stp x21, x22, [sp, #0x20]"),
+        ("I", "stp x23, x24, [sp, #0x30]"), ("I", "stp x25, x26, [sp, #0x40]"),
+        ("I", f"sub sp, sp, #{LINES_BUF:#x}"),
+        ("I", "mov x19, x0"), ("I", "mov x20, x1"),
+        ("I", f"bl {px_addr:#x}"),
+        ("I", "cmp x0, x19"), ("I", "b.ne {ln_ret}"),          # translated as a whole
+        ("I", "cmp x1, x20"), ("I", "b.ne {ln_ret}"),
+        ("ADRP", 26, v.scratch), ("I", f"add x26, x26, #{v.scratch & 0xFFF:#x}"),
+        ("I", "cmp x19, x26"), ("I", "b.eq {ln_ret}"),
+        ("I", f"cmp x20, #{LINES_BUF:#x}"), ("I", "b.hi {ln_ret}"),
+        ("I", "mov x9, #0"),
+        ("L", "ln_scan"),                                      # any newline at all?
+        ("I", "cmp x9, x20"), ("I", "b.hs {ln_ret}"),
+        ("I", "ldrb w10, [x19, x9]"), ("I", "add x9, x9, #1"),
+        ("I", "cmp w10, #0x0a"), ("I", "b.ne {ln_scan}"),
+        ("I", "mov x21, #0"), ("I", "mov x22, #0"), ("I", "mov x25, #0"),   # in, out, changed
+        ("L", "ln_line"),
+        ("I", "mov x23, x21"),
+        ("L", "ln_end"),                                       # x23 = end of this line
+        ("I", "cmp x23, x20"), ("I", "b.hs {ln_do}"),
+        ("I", "ldrb w10, [x19, x23]"), ("I", "cmp w10, #0x0a"), ("I", "b.eq {ln_do}"),
+        ("I", "add x23, x23, #1"), ("I", "b {ln_end}"),
+        ("L", "ln_do"),
+        ("I", "add x24, x19, x21"),
+        ("I", "mov x0, x24"), ("I", "sub x1, x23, x21"),
+        ("I", f"bl {px_addr:#x}"),
+        ("I", "cmp x0, x24"), ("I", "cinc x25, x25, ne"),
+        ("I", "add x9, x22, x1"), ("I", f"cmp x9, #{LINES_BUF - 1:#x}"), ("I", "b.hi {ln_keep}"),
+        ("I", "mov x10, sp"),
+        ("L", "ln_cp"),
+        ("I", "cmp x22, x9"), ("I", "b.eq {ln_cpd}"),
+        ("I", "ldrb w11, [x0], #1"), ("I", "strb w11, [x10, x22]"),
+        ("I", "add x22, x22, #1"), ("I", "b {ln_cp}"),
+        ("L", "ln_cpd"),
+        ("I", "cmp x23, x20"), ("I", "b.hs {ln_done}"),
+        ("I", "mov w11, #0x0a"), ("I", "strb w11, [x10, x22]"), ("I", "add x22, x22, #1"),
+        ("I", "add x21, x23, #1"), ("I", "b {ln_line}"),
+        ("L", "ln_done"),
+        ("I", "cbz x25, {ln_keep}"),
+        ("I", "mov x9, #0"), ("I", "mov x10, sp"),
+        ("L", "ln_out"),
+        ("I", "cmp x9, x22"), ("I", "b.eq {ln_hit}"),
+        ("I", "ldrb w11, [x10, x9]"), ("I", "strb w11, [x26, x9]"),
+        ("I", "add x9, x9, #1"), ("I", "b {ln_out}"),
+        ("L", "ln_hit"),
+        ("I", "mov x0, x26"), ("I", "mov x1, x22"), ("I", "b {ln_ret}"),
+        ("L", "ln_keep"),
+        ("I", "mov x0, x19"), ("I", "mov x1, x20"),
+        ("L", "ln_ret"),
+        ("I", f"add sp, sp, #{LINES_BUF:#x}"),
+        ("I", "ldp x25, x26, [sp, #0x40]"), ("I", "ldp x23, x24, [sp, #0x30]"),
+        ("I", "ldp x21, x22, [sp, #0x20]"), ("I", "ldp x19, x20, [sp, #0x10]"),
+        ("I", "ldp x29, x30, [sp], #0x50"),
         ("I", "ret"),
     ]

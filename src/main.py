@@ -1843,6 +1843,9 @@ This release provides translations for **DBI version {dbi_ver}**.
 > Use the `DBI.nro` and the `translation_XX.bin` files **from this release together**. The translation tables now carry a lookup index that older patched `DBI.nro` builds do not read.
 
 ### 🩹 What is new in this update
+- **MTP install log:** the `Создание объекта: <path>` line and the report of an interrupted transfer (`[ПЕРЕДАЧА ПРЕРВАНА]`, expected and received size) are translated. DBI writes several lines at once here, and the patch now translates each line (thanks to @xApathy, issue #39).
+- **Colored status lines:** a translated red, orange or green line keeps its color code instead of showing `[31;1m` or `[32;1m` as text (issue #39).
+- **Chinese (ZHCN, ZHTW):** "Paste" is now `粘贴` / `貼上` (thanks to @gzk47, issue #40).
 - **Thai (TH)** translation added (thanks to @supakiat2018, issue #38), with a 16x16 Thai font supplied by the same author. `translation_th.bin` carries the font and the patched `DBI.nro` loads it, so vowel and tone marks are drawn over the consonant. Thai works with DBI 921 only.
 - **Arabic (AR)** translation added (thanks to @isloome, PR #37).
 - **Hungarian (HU)** translation added (thanks to @oldman63, PR #36).

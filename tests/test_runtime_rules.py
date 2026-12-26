@@ -58,6 +58,10 @@ class RuntimeRulesTests(unittest.TestCase):
         for c in emu_runtime.corpus(K, V, step=step):
             with self.subTest(pfxsfx=c[:40]):
                 self.assertEqual(emu.pfxsfx(px, c), emu_runtime.model_pfxsfx(K, V, c))
+        ln = int(bases["lines"], 16)
+        for c in emu_runtime.lines_corpus(K, V, step=step):
+            with self.subTest(lines=c[:40]):
+                self.assertEqual(emu.pfxsfx(ln, c), emu_runtime.model_lines(K, V, c))
         for buf, n in emu_runtime.ctor_corpus(K, V, step=step):
             with self.subTest(ctor=buf[:n][:40]):
                 self.assertEqual(emu.ctor(ce, buf, n), emu_runtime.model_ctor(K, V, buf, n))
@@ -71,6 +75,16 @@ class RuntimeRulesTests(unittest.TestCase):
         # a panel line ending in a number: "... ({})" key, the number goes into the translation
         line = "Общее время игры      : - (2)".encode()
         self.assertEqual(emu.ctor(ce, line, len(line)), "Загальний час гри : - (2)".encode())
+        # issue #39: DBI writes the storage tag and the MTP line as one string
+        self.assertEqual(
+            emu.pfxsfx(ln, "[5: SD Card install]\nСоздание объекта: /Game [0100].nsp".encode()),
+            "[5: SD Card install]\nСтворення об'єкта: /Game [0100].nsp".encode())
+        self.assertEqual(
+            emu.pfxsfx(ln, "a.nca \x1b[31;1m[ПЕРЕДАЧА ПРЕРВАНА]\x1b[37;1m\nx: 1".encode()),
+            "a.nca \x1b[31;1m[ПЕРЕДАЧУ ПЕРЕРВАНО]\x1b[37;1m\nx: 1".encode())
+        # an exact hit after a skipped ESC keeps the ESC: "[31;1m" must not be drawn as text
+        self.assertEqual(emu.pfxsfx(px, "\x1b[31;1mОтсутствуют ES сигпатчи!\x1b[37;1m".encode()),
+                         "\x1b[31;1mВідсутні ES сігпатчі!\x1b[37;1m".encode())
 
     def test_921_glyph_overlay(self) -> None:
         path = NRO["921"]

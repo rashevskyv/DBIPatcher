@@ -1488,3 +1488,5 @@ Android extensions: ,Android extensions:
 [38;2;255;128;0m[НОВЫЙ КЛЮЧ: МОЖНО ПРОПАТЧИТЬ]\x1b[37;1m,[38;2;255;128;0m[NOVA CHAVE: PODE SER PATCHADO]\x1b[37;1m
 [38;2;255;128;0m[НОВЫЙ КЛЮЧ: МОЖНО ПРОПАТЧИТЬ],[38;2;255;128;0m[NOVA CHAVE: PODE SER PATCHADO]
 (скорость не определена),(velocidade não definida)
+Ожидаемый размер : {} ({}),Tamanho esperado: {} ({})
+Полученный размер: {} ({}),Tamanho recebido: {} ({})

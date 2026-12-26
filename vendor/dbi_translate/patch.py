@@ -11,7 +11,7 @@ from .asm import assemble, enc_b, enc_bl
 from .hooks import (ctor_hook, ctor_stub, font_init_stub, glog_hook, reader_hook, sink_hook,
                     string_call_stub, string_wrap_stub)
 from .runtime import (PATH_STR, STATE_MAGIC, apply_glyphs, clamp_pad, ctor_exact, fit_pad, shift_pad, loader,
-                      make_fmt, make_pfxsfx, shared_lookup, translate_string, value_lookup)
+                      make_fmt, make_lines, make_pfxsfx, shared_lookup, translate_string, value_lookup)
 from .versions import BASE, CTOR_INSN, PAD_CLAMP_INSN, WRAP_INSN, Site, Version
 
 
@@ -95,7 +95,7 @@ def patch_nro(v: Version, data: bytes):
                     "font init call")
     _check_state_area(v, data)
 
-    # cave layout: [path][pool][shared_lookup][loader][fmt][pfxsfx][glog][ctor][sink][reader]
+    # cave layout: [path][pool][shared_lookup][loader][fmt][pfxsfx][lines][glog][ctor][sink][reader]
     # pool = one 8-aligned STATE_MAGIC literal shared by shared_lookup + loader (LDR, not MOVK).
     path_addr = cave_start
     pool_addr = (cave_start + len(PATH_STR) + 7) & ~7
@@ -108,12 +108,13 @@ def patch_nro(v: Version, data: bytes):
     ld = assemble(loader(v, path_addr, pool_addr, ag_base), addr); ld_base = addr; addr += len(ld)
     fmt = assemble(make_fmt(v, sl_base), addr); fmt_base = addr; addr += len(fmt)
     px = assemble(make_pfxsfx(v, sl_base, vl_base), addr); px_base = addr; addr += len(px)
-    lg = assemble(glog_hook(v, px_base), addr); lg_base = addr; addr += len(lg)
+    ln = assemble(make_lines(v, px_base), addr); ln_base = addr; addr += len(ln)
+    lg = assemble(glog_hook(v, ln_base), addr); lg_base = addr; addr += len(lg)
     ch = assemble(ctor_hook(v, px_base), addr); ch_base = addr; addr += len(ch)
-    sk = assemble(sink_hook(v, px_base), addr); sk_base = addr; addr += len(sk)
+    sk = assemble(sink_hook(v, ln_base), addr); sk_base = addr; addr += len(sk)
     xs = []
     for site in v.extra_sinks:
-        code = assemble(sink_hook(v, px_base, site.resume), addr)
+        code = assemble(sink_hook(v, ln_base, site.resume), addr)
         xs.append((site, addr, code)); addr += len(code)
     rh = assemble(reader_hook(v, ld_base), addr); rh_base = addr; addr += len(rh)
     cl, cl_base = b"", 0
@@ -168,6 +169,7 @@ def patch_nro(v: Version, data: bytes):
     data[ld_base:ld_base + len(ld)] = ld
     data[fmt_base:fmt_base + len(fmt)] = fmt
     data[px_base:px_base + len(px)] = px
+    data[ln_base:ln_base + len(ln)] = ln
     data[lg_base:lg_base + len(lg)] = lg
     data[ch_base:ch_base + len(ch)] = ch
     data[sk_base:sk_base + len(sk)] = sk
@@ -221,6 +223,7 @@ def patch_nro(v: Version, data: bytes):
         f"cave used {total}/{cave_end - cave_start}  ({len(ctor_sites)} ctor copies hooked)",
         "bases " + " ".join(f"{k}={b:#x}" for k, b in (
             ("loader", ld_base), ("shared_lookup", sl_base), ("value_lookup", vl_base), ("pfxsfx", px_base),
+            ("lines", ln_base),
             ("fmt", fmt_base), ("ctor_exact", stubs[0][0] if stubs else 0),
             ("font_init", fi_base))),
     ]
