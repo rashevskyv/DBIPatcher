@@ -46,7 +46,7 @@ Motor avanzado de localización asistida por IA para [DBI](https://github.com/ra
 1. Abre la sección de [versiones publicadas](https://github.com/rashevskyv/DBIPatcher/releases/latest).
 2. Descarga el **`DBI.nro`** compatible y el archivo `translation_XX.bin` correspondiente a tu idioma.
 3. Cambia el nombre del archivo de traducción a `translation.bin`.
-4. Copia `DBI.nro` y `translation.bin` en la misma carpeta de la tarjeta SD, normalmente `/switch/DBI/`.
+4. Copia `DBI.nro` y `translation.bin` en `/switch/DBI/` de la tarjeta SD. DBI solo lee la traducción desde `/switch/DBI/translation.bin`.
 
 > [!CAUTION]
 > Cada traducción es compatible únicamente con el `DBI.nro` incluido en la misma versión publicada. Mezclar archivos de versiones diferentes puede provocar errores visuales o cierres inesperados.

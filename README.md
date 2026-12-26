@@ -45,8 +45,9 @@ An advanced, AI-powered localization engine for [DBI](https://github.com/rashevs
 
 1. Go to the [Latest Release](https://github.com/rashevskyv/DBIPatcher/releases/latest).
 2. Download the compatible **`DBI.nro`** and the `translation_XX.bin` for your language.
-3. **Rename** the translation file to `translation.bin` (it must be exactly this name).
-4. Place both files (`DBI.nro` and `translation.bin`) in the same folder on your SD card (usually `/switch/DBI/`).
+3. **Rename** the translation file to `translation.bin` (it must be exactly this name). Windows hides known file extensions by default, so check that the file did not become `translation.bin.bin`.
+4. Place both files (`DBI.nro` and `translation.bin`) in `/switch/DBI/` on your SD card. DBI reads the translation only from `/switch/DBI/translation.bin`, wherever `DBI.nro` is started from.
+5. Check the version line in DBI. It must show your language, for example `921-en`. If it shows `921-ru`, the translation file was not loaded, or another copy of DBI was started.
 
 > [!CAUTION]
 > These translations are **strictly compatible only with the version of DBI provided in the release assets**. Using them with other versions of DBI may lead to layout issues or crashes.
